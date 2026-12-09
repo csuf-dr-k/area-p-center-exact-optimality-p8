@@ -1,0 +1,35 @@
+{
+  "anchor_count": 6,
+  "anchor_free_count": 2,
+  "archive_actual_radius": "0.260300105889996",
+  "archive_projected_radius": "0.260300105889996",
+  "archive_status": "ACQUIRED",
+  "best_lower_bound": "0.247285100595497",
+  "best_upper_bound": "0.260300105889996",
+  "candidate_count": 0,
+  "elapsed_seconds": 5.494,
+  "exact_candidate": null,
+  "global_certificate": null,
+  "lower_bound_certificate": "lower_ratio_19_20.json",
+  "lower_bound_squared": "20151141591035710495361901529484406337355333762090603946987953642136582856636422439034197/329536674279131548816549673920190536507688354991920471045000000000000000000000000000000000",
+  "near_contact_min_normalized_margins": [
+    4.141006811189922e-06,
+    4.141006811189922e-06,
+    0.39422150446050624
+  ],
+  "near_contact_statuses": [
+    "IMPROVABLE",
+    "IMPROVABLE",
+    "IMPROVABLE"
+  ],
+  "p": 8,
+  "projected_center_count": 0,
+  "radius_polynomial_guess": null,
+  "refinement_status": "UNRESOLVED",
+  "relative_gap_diagnostic": 0.04999999999999705,
+  "reported_radius": "0.260300105873927",
+  "reported_radius_verified": false,
+  "research_status": "UNRESOLVED",
+  "stage": "COMPLETE",
+  "upper_bound_squared": "55820336817273436275240724458405557721205910698311922290825356349408816777386211742477/823841685697828872041374184800476341269220887479801177612500000000000000000000000000000"
+}

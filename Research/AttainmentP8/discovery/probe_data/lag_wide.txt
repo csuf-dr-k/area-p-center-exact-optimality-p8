@@ -1,0 +1,22 @@
+root half-width 0.004 accept half-width 0.0025 split wide
+{'leaf': 7490, 'acc': 0, 'nodes': 15000} depth 40 open 21 resolved 5.732e-01 t 184
+{'leaf': 14993, 'acc': 0, 'nodes': 30000} depth 41 open 15 resolved 5.919e-01 t 328
+{'leaf': 17492, 'acc': 0, 'nodes': 35000} depth 41 open 17 resolved 5.932e-01 t 376
+{'leaf': 22492, 'acc': 0, 'nodes': 45000} depth 41 open 17 resolved 6.064e-01 t 472
+{'leaf': 32494, 'acc': 0, 'nodes': 65000} depth 41 open 13 resolved 6.117e-01 t 685
+{'leaf': 42493, 'acc': 0, 'nodes': 85000} depth 44 open 15 resolved 6.263e-01 t 914
+{'leaf': 44991, 'acc': 0, 'nodes': 90000} depth 44 open 19 resolved 6.274e-01 t 978
+{'leaf': 47492, 'acc': 0, 'nodes': 95000} depth 44 open 17 resolved 6.281e-01 t 1030
+{'leaf': 57493, 'acc': 0, 'nodes': 115000} depth 44 open 15 resolved 6.300e-01 t 1221
+{'leaf': 59994, 'acc': 0, 'nodes': 120000} depth 44 open 13 resolved 6.308e-01 t 1269
+{'leaf': 62492, 'acc': 0, 'nodes': 125000} depth 44 open 17 resolved 6.314e-01 t 1327
+{'leaf': 64996, 'acc': 0, 'nodes': 130000} depth 44 open 9 resolved 6.326e-01 t 1392
+{'leaf': 67492, 'acc': 0, 'nodes': 135000} depth 44 open 17 resolved 6.333e-01 t 1482
+{'leaf': 69992, 'acc': 0, 'nodes': 140000} depth 44 open 17 resolved 6.338e-01 t 1583
+{'leaf': 74993, 'acc': 0, 'nodes': 150000} depth 44 open 15 resolved 6.345e-01 t 1792
+{'leaf': 87492, 'acc': 0, 'nodes': 175000} depth 44 open 17 resolved 7.431e-01 t 2154
+{'leaf': 92494, 'acc': 0, 'nodes': 185000} depth 44 open 13 resolved 7.446e-01 t 2252
+{'leaf': 94992, 'acc': 0, 'nodes': 190000} depth 44 open 17 resolved 7.460e-01 t 2301
+{'leaf': 97494, 'acc': 0, 'nodes': 195000} depth 44 open 13 resolved 7.499e-01 t 2350
+{'leaf': 99994, 'acc': 0, 'nodes': 200000} depth 44 open 13 resolved 7.533e-01 t 2400
+{'leaf': 104994, 'acc': 0, 'nodes': 210000} depth 44 open 13 resolved 7.565e-01 t 2498

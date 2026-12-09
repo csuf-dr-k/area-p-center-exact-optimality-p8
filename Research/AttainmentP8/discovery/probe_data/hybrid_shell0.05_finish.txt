@@ -1,0 +1,2 @@
+subtree 87 {'nodes': 11155, 'W': 282, 'E': 90, 'G': 4955, 'Q': 251, 'A': 0, 'capped': 0, 'resolved': np.float64(0.23489836639251996)}
+subtree 177 {'nodes': 14099, 'W': 69, 'E': 24, 'G': 6640, 'Q': 317, 'A': 0, 'capped': 0, 'resolved': np.float64(0.16897906905828464)}

@@ -1,0 +1,2 @@
+localization mode: 2 labeled acceptance boxes (half-width 0.01), second-order leaf False
+L=0.26030 frontier 592 boxes after 795 pre-nodes (lag=True, split=look)

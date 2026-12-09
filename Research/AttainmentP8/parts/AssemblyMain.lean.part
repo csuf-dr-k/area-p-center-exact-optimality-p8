@@ -1,0 +1,44 @@
+
+/-! # Part A instance: root, skeleton, acceptance and the assembled theorem -/
+
+namespace P8A
+
+open PC P8X
+
+/-- The root box passes `rootOK`. -/
+theorem root_ok : rootOK rootBox = true := by
+  decide +kernel
+
+/-- The frontier has 632 boxes. -/
+theorem frontier_length : frontier.length = 632 := by
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+/-- The root-to-frontier skeleton is accepted by the checker, with the frontier boxes as regions. -/
+theorem skel_ok : runP3 (Ln ^ 2 * SC ^ 2) (Ld ^ 2) (Ln ^ 2) (Ld ^ 2) frontier skelIns [rootBox] = true := by
+  decide +kernel
+
+/-- If every frontier box is good for a goal, so is the root box. -/
+theorem root_good (Goal : (Fin 8 → RealPoint) → Prop) (h : ∀ B ∈ frontier, Good Ln Ld Goal B) :
+    Good Ln Ld Goal rootBox :=
+  runP3_sound Ln Ld (by decide) Goal frontier h skelIns rootBox skel_ok
+
+/-- **Formal assembly.**  If every frontier box is good for the localization goal, the localization
+hypothesis `P8R.LocHyp` holds. -/
+theorem loc_of_frontier (h : ∀ B ∈ frontier, Good Ln Ld LocGoal B) : P8R.LocHyp :=
+  loc_of_root rootBox root_ok (root_good LocGoal h)
+
+/-- **Formal assembly, final form.**  If every frontier box is good for the localization goal, then no
+finite subset of the square attains the area 8-center radius. -/
+theorem nonatt_of_frontier (h : ∀ B ∈ frontier, Good Ln Ld LocGoal B) : P8_NONATT :=
+  P8R.nonatt_of_loc (loc_of_frontier h)
+
+/-- Acceptance box 0 is good for the localization goal (identity symmetry). -/
+theorem acc0_good : Good Ln Ld LocGoal accBox0 :=
+  acc_good accBox0 accSym0 accPerm0 (by decide +kernel)
+
+/-- Acceptance box 1 is good for the localization goal (diagonal reflection). -/
+theorem acc1_good : Good Ln Ld LocGoal accBox1 :=
+  acc_good accBox1 accSym1 accPerm1 (by decide +kernel)
+
+end P8A

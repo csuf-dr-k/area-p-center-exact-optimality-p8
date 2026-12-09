@@ -1,0 +1,67 @@
+{
+ "0": {
+  "nodes": 673,
+  "instructions": 5143,
+  "counts": {
+   "A": 79,
+   "C": 4391,
+   "S": 336,
+   "E": 35,
+   "W": 16,
+   "L": 279,
+   "Q": 7
+  },
+  "radial": 7,
+  "segments": 11,
+  "weight": 22399
+ },
+ "1": {
+  "nodes": 785,
+  "instructions": 5644,
+  "counts": {
+   "A": 154,
+   "C": 4705,
+   "S": 392,
+   "W": 8,
+   "E": 44,
+   "L": 309,
+   "Q": 32
+  },
+  "radial": 32,
+  "segments": 21,
+  "weight": 24022
+ },
+ "2": {
+  "nodes": 1077,
+  "instructions": 9217,
+  "counts": {
+   "S": 538,
+   "C": 8012,
+   "A": 128,
+   "E": 70,
+   "W": 25,
+   "L": 442,
+   "Q": 2
+  },
+  "radial": 2,
+  "segments": 31,
+  "weight": 36643
+ },
+ "3": {
+  "nodes": 1305,
+  "instructions": 7463,
+  "counts": {
+   "C": 5919,
+   "S": 652,
+   "A": 239,
+   "W": 19,
+   "L": 547,
+   "E": 34,
+   "N": 3,
+   "Q": 50
+  },
+  "radial": 50,
+  "segments": 31,
+  "weight": 40997
+ }
+}

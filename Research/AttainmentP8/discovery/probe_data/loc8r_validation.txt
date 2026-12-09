@@ -1,0 +1,22 @@
+x0: max |J_mid - J_float| 2.56e-16 (max width 2.36e-14), max |H_mid - H_float| 1.78e-15
+-- g form: vertex (contact_expr)
+hull half-width 0.003: sampled points 4000, enclosure violations 0; max tensor entry magnitude 70.8, max interval width 132
+hull half-width 0.010: sampled points 4000, enclosure violations 0; max tensor entry magnitude 830, max interval width 1.61e+03
+hull half-width 0.025: sampled points 4000, enclosure violations 0; max tensor entry magnitude 1.71e+04, max interval width 2.81e+04
+-- g form: closed (contact_g_expr)
+hull half-width 0.003: sampled points 4000, enclosure violations 0; max tensor entry magnitude 161, max interval width 293
+hull half-width 0.010: sampled points 4000, enclosure violations 0; max tensor entry magnitude 1.31e+03, max interval width 2.28e+03
+hull half-width 0.025: sampled points 4000, enclosure violations 0; max tensor entry magnitude 6.62e+04, max interval width 8.78e+04
+Q4 tier 0 loaded from probe_data/loc8r_q4_cube0.010_sub8.txt
+Q4 tier 1 loaded from probe_data/loc8r_q4_cube0.020_sub8.txt
+Q4 tier 2 loaded from probe_data/loc8r_q4_cube0.050_sub8.txt
+Q4 tier 0 loaded from probe_data/loc8r_q4redv_cube0.010_sub16.txt
+Q4 tier 1 loaded from probe_data/loc8r_q4redv_cube0.020_sub16.txt
+Q4 tier 2 loaded from probe_data/loc8r_q4redv_cube0.050_sub16.txt
+Q* tier 0 (cube 0.010): max 342.5 sum 3.101e+05
+Q* tier 1 (cube 0.020): max 918.3 sum 6.356e+05
+Q* tier 2 (cube 0.050): max 1.122e+04 sum 4.221e+06
+KKT multipliers: H-normalization certified 1, cubic spectral bound K0 = 28.574
+tier 0 (cube 0.010): sampled-sup violations 0; Q*/sampled ratio mean 3.93 worst 38.66; sum Q* / sum sampled 1.88
+tier 1 (cube 0.020): sampled-sup violations 0; Q*/sampled ratio mean 6.65 worst 116.53; sum Q* / sum sampled 2.68
+tier 2 (cube 0.050): sampled-sup violations 0; Q*/sampled ratio mean 17.62 worst 215.52; sum Q* / sum sampled 6.01

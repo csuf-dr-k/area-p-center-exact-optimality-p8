@@ -1,0 +1,768 @@
+{
+ "format": "pcenter-attainment-certificate-v1-proposal (filled for the NO-FINITE-WITNESS outcome)",
+ "status": "NONATTAINMENT_PROVED (pending research review); P8A.p8_nonatt AXIOM-AUDITED",
+ "p": 8,
+ "region": "closed unit square [0,1]^2",
+ "distance": "Euclidean, squared-distance inequalities",
+ "outcome": "INCONCLUSIVE for P8-ATT vs P8-NONATT; PROVED: no finite V attains R_MS; P8-ATT => rho_8(Q) < R_MS; rho_8(Q) = R_MS => P8-NONATT",
+ "family": {
+  "centers": "msC a b c d = [(a,b),(1-a,b),(a,1-b),(1-a,1-b),(c,1/2),(1-c,1/2),(1/2,d),(1/2,1-d)]",
+  "MSFam": "1/5<=a<=11/50, 3/20<=b<=4/25, 17/100<=c<=19/100, 49/200<=d<=1/4, 13/50<=R<=261/1000, a^2+b^2<=R^2, c^2+(2b-1/2)^2<=R^2, (2a-1/2)^2+d^2<=R^2, (c+R-1/2)^2+(1/2-d)^2<=R^2",
+  "R_MS": "sInf {R | exists a b c d, MSFam a b c d R} (attained, compactness)"
+ },
+ "target_radius": {
+  "lean_bracket": [
+   "260300105886524943670508646551/1000000000000000000000000000000",
+   "32537513235815617958813580819/125000000000000000000000000000"
+  ],
+  "lean_statement": "R_lo < R_MS <= R_hi (width 1e-30)",
+  "P28_root_in_bracket": "Lean-proved (IVT, exact rational signs)",
+  "numerical_value_80_digits": "0.260300105886524943670508646551630603775844071059886917907622636542058",
+  "numerical_note": "family optimum (all four contacts tight + stationarity) satisfies P28 to ~1e-80; not Lean-proved that R_MS equals the packaged algebraic number"
+ },
+ "upper_certificate": {
+  "method": "7-triangle fan in [0,1/2]^2 with apex (3/10,1/3), boundary points (0,0),(2a,0),(1/2,0),(1/2,1/2),(c+R,1/2),(0,1/2),(0,2b); reflection to Q",
+  "rational_member_at_R_hi": {
+   "a": "104301726073515497134030433102145614571321329/500000000000000000000000000000000000000000000",
+   "b": "155694395778645313765166016268711023205879543/1000000000000000000000000000000000000000000000",
+   "c": "179393303036420326585049225294941200436022537/1000000000000000000000000000000000000000000000",
+   "d": "24678218823076248595573624228358774155270037/100000000000000000000000000000000000000000000",
+   "R": "32537513235815617958813580819/125000000000000000000000000000"
+  }
+ },
+ "lower_certificate_within_family": {
+  "method": "Lagrangian: sum mu_k*h_k = sum of squares + concave quadratic q(R) > 0 on [13/50, R_lo]",
+  "completed_squares": {
+   "a0": "142500723296152378410086548257680477/683117761616489906971634637888066660",
+   "b0": "7205489132201064936962457218208924/46279694886675897298490121408037823",
+   "d0": "205730561847511473847550093128824006/833652393320768252293396488393977339",
+   "g (c + g(2R-1))": "84671222465970762902478067753488641/226270242155374820828708299411390946"
+  },
+  "kkt_multipliers_numerical": [
+   "0.4590145057884382620638756728098190792225",
+   "0.1894531791679606626707592669182866820469",
+   "0.5782608421426868044108623436900777052652",
+   "0.5635641307973438577584084041618918188838"
+  ]
+ },
+ "critical_points_of_family_optimum": [
+  "(0,0),(1,0),(0,1),(1,1)",
+  "(0,2b),(0,1-2b),(1,2b),(1,1-2b)",
+  "(2a,0),(1-2a,0),(2a,1),(1-2a,1)",
+  "(c+R,1/2),(1-c-R,1/2)"
+ ],
+ "non_rigid_assignment": {
+  "corner and (0,2b)": "corner center (a,b), moved by (-eps,0)",
+  "(2a,0)": "center (1/2,d), moved by (0,-eps)",
+  "(c+R,1/2)": "center (c,1/2), moved by (+eps,0)",
+  "perturbed configuration": "msC (a-eps) b (c+eps) (d-eps)"
+ },
+ "finite_witness": {
+  "status": "impossible at R_MS (Lean theorem P8F.main / ms_finite)"
+ },
+ "numerical_optimum_parameters": {
+  "a": "0.2086034521470309942680608662042912291426426580344903247616803176676547",
+  "b": "0.1556943957786453137651660162687110232058795432768939133439827782107867",
+  "c": "0.1793933030364203265850492252949412004360225373405461684674548326513264",
+  "d": "0.2467821882307624859557362422835877415527003697357112423712744607153758"
+ },
+ "robust_2026_11_30": {
+  "file": "P8Robust.lean",
+  "sha256": "8a33b99534d64967f930883be605f05ddba3b062dc3343e9b735289cfdd0b657",
+  "status": "AXIOM-AUDITED (7 strict checks PASS); not RESEARCH-REVIEWED",
+  "boxes": "msCenter (6-decimal MS centers) +- 1/400 per coordinate",
+  "thresholds": {
+   "Rlo": "321/1250 (derived from corner (0,0))",
+   "Rhi": "651/2500",
+   "kappa": "1/20"
+  },
+  "quadtree_leaves": 112,
+  "theorems": {
+   "P8R.ms_robust": "boxed F, R <= Rhi, Cover Q F R  =>  forall finite V in Q, rho_8(V) < R",
+   "P8R.nonatt_of_boxed_opt": "(exists boxed F with Cover Q F (rho 8 Q)) => P8_NONATT",
+   "P8R.nonatt_of_loc": "LocHyp => P8_NONATT"
+  },
+  "open_obligation": "LocHyp: every optimal covering is, up to a square symmetry and relabeling, in the boxes"
+ },
+ "nearfield_probe_2026_11_30": {
+  "status": "NUMERICAL ONLY (untrusted float evidence); not part of any proof",
+  "critical_cone": {
+   "dimension": 7,
+   "note": "corrects S0006 (3); 10 strongly active contacts rank 9; 4 corner contacts weakly active (mu=0) cut the 7-D null space by half-spaces",
+   "hessian_eigs_on_null_space": [
+    0.1075,
+    0.4461
+   ],
+   "transverse_sharp_rate_sampled": 0.0417
+  },
+  "kkt_expansion_at_optimum": {
+   "K_H_x0": 26.17,
+   "K_H_sup_sampled": {
+    "0.005": 30.82,
+    "0.01": 36.76,
+    "0.02": 50.75,
+    "0.03": 82.7
+   },
+   "frob_H_sup_sampled": {
+    "0.005": 81.5,
+    "0.01": 87.7,
+    "0.02": 106.9
+   },
+   "certified_cube_halfwidth": {
+    "sampled_K": 0.02,
+    "frobenius_K": 0.01
+   },
+   "combined_euclidean_K": 6.29,
+   "per_contact_euclidean_K": [
+    21.5,
+    59.6
+   ]
+  },
+  "box_centred_second_order_leaf": "fails (certifies only half-width <~0.003 at offset >= 4 half-widths)",
+  "nearfield_shell_exhaustive": {
+   "region": "robust box (0.0025) -> sup-cube 0.05 around one labeled MS image",
+   "nodes": 81165,
+   "complete": true,
+   "radial_leaves": 1545
+  },
+  "knuth_full_localization": {
+   "calibration": {
+    "estimate": 65000.0,
+    "actual": 123137
+   },
+   "no_cuts": {
+    "uniform": [
+     2250000.0,
+     1500000.0
+    ],
+    "biased": [
+     5000000.0,
+     3800000.0
+    ]
+   },
+   "rlp_cuts": {
+    "biased": [
+     464000.0,
+     170000.0
+    ],
+    "uniform": [
+     6670000.0,
+     5700000.0
+    ]
+   }
+  },
+  "time_limited_full_localization": {
+   "subtrees": 588,
+   "complete": 446,
+   "complete_nodes": 50344,
+   "capped": 142,
+   "capped_nodes_processed": 160892,
+   "open_boxes": 1798,
+   "limit_sec_per_subtree": 180
+  },
+  "lean_cost_extrapolation_at_p6_rates": {
+   "float_nodes": [
+    1000000.0,
+    10000000.0
+   ],
+   "instructions": [
+    4000000.0,
+    40000000.0
+   ],
+   "source_GB": [
+    0.3,
+    2.8
+   ],
+   "kernel_hours": [
+    9,
+    90
+   ]
+  }
+ },
+ "farfield_count_2026_12_01": {
+  "status": "NUMERICAL ONLY (untrusted float evidence); not part of any proof",
+  "engine": "discovery/loc8.cpp (C++ port of hybrid8.py node test), constants probe_data/loc8_consts.txt",
+  "validation": {
+   "node_tests": {
+    "compared": 1028,
+    "outcome_mismatches": 0,
+    "leaf_bound_max_diff": 9.5e-11
+   },
+   "radial_boxes": {
+    "compared": 600,
+    "mismatches": 0
+   },
+   "subtrees": {
+    "compared": 40,
+    "identical_counts": 40,
+    "nodes": 2058
+   },
+   "frontier_depth10": {
+    "boxes": 730,
+    "pre_nodes": 877,
+    "identical": true
+   },
+   "anchored": {
+    "node_tests": 734,
+    "mismatches": 0,
+    "subtrees_identical": 40,
+    "nodes": 1464
+   }
+  },
+  "threshold_L": 0.26030010588652497,
+  "acceptance": "2 labeled robust boxes, half-width 0.0025",
+  "anchor_labeling_defect": {
+   "finding": "hybrid8.py node test lacked |F_k - anchor_k| <= L (k < 7); mislabeled exact MS copies cannot be excluded, tree infinite",
+   "anchor_free_run": {
+    "nodes": 4940494,
+    "subtrees": 730,
+    "closed": 728,
+    "stuck_subtrees": [
+     321,
+     338
+    ],
+    "stuck_config": "transposed MS image, covrad - R_MS = 1.2e-9, facility 0 at 0.293 > L from anchor 0"
+   },
+   "soundness": "anchors pairwise >= 0.5359 > 2L; LocHyp permutation relabels coverers"
+  },
+  "exhaustive_counts_anchored": {
+   "look6": {
+    "nodes": 3507469,
+    "subtrees": 696,
+    "closed": 696,
+    "max_depth": 59,
+    "wall_s_6_threads": 2446,
+    "leaves": {
+     "W": 485775,
+     "E": 272875,
+     "G": 954097,
+     "Q": 4752,
+     "N": 36148,
+     "A": 2
+    }
+   },
+   "look16_wfrac0.1": {
+    "nodes": 2182725,
+    "subtrees": 696,
+    "closed": 696,
+    "max_depth": 60,
+    "wall_s_6_threads": 3537,
+    "leaves": {
+     "W": 321466,
+     "E": 269004,
+     "G": 476277,
+     "Q": 2242,
+     "N": 22286,
+     "A": 2
+    }
+   }
+  },
+  "node_share_by_root_distance_look6": {
+   "<0.02": 0.079,
+   "0.02-0.05": 0.254,
+   "0.05-0.1": 0.163,
+   "0.1-0.2": 0.07,
+   "0.2-0.3": 0.416,
+   ">=0.3": 0.018
+  },
+  "far_field_deep_nodes": {
+   "subtree": 308,
+   "nodes": 222591,
+   "analysed": 300,
+   "within_0.05_of_census_competitor": 300,
+   "competitor_values_minus_R": [
+    0.00047,
+    0.00114
+   ],
+   "box_excess_10_90": [
+    0.0014,
+    0.0029
+   ]
+  },
+  "lean_scale_at_p6_rates": {
+   "instructions": 9603990,
+   "source_GB": 0.61,
+   "kernel_hours": 20.3,
+   "note": "lower estimate; float node test is optimistic"
+  }
+ },
+ "rigorous_count_2026_12_01": {
+  "status": "NUMERICAL ONLY (untrusted C++ with sound-by-design exclusions and outward rounding); not part of any proof",
+  "engine": "discovery/loc8r.cpp; constants probe_data/loc8_consts_lean.txt (acceptance = exact Lean P8R.msBox images, rounded inward)",
+  "thresholds": {
+   "W_E_N_G": "tau = fl(R_MS + 1e-9) = 0.260300106886525",
+   "radial": "L = 0.26030010588652497 (double, >= R_hi)"
+  },
+  "leaf_arguments": {
+   "W": "sample point farther than tau from all facility boxes (relative rounding factor 1 - 2^-50)",
+   "E_N": "disk bounds rounded outward at the extreme sample",
+   "G": "affine witness: |p(F) - F_m|^2 = C_m + G_m.s + |B_m s|^2 >= C_m + G_m.s exactly; interval re-evaluation for the LP multipliers; no curvature remainder needed",
+   "Q": "third-order expansion at x0 with exact point tensor T0 (certified spectral bound K0 = 28.574 for KKT multipliers) + fourth-order remainder from certified Q* = sup |D^4 g_k| over cubes x0 +- 0.01/0.02/0.05; certified PSD shift; interval mean-value witness legitimacy"
+  },
+  "Q_star": {
+   "cells_total": 4980678,
+   "sum_ratio_vs_sampled": [
+    1.88,
+    2.68,
+    6.01
+   ],
+   "violations_vs_sampled": 0
+  },
+  "validation_near_field_14_roots": {
+   "rigorous_nodes": 60312,
+   "float_nodes": 60082,
+   "radial_confirmed": [
+    5825,
+    6187
+   ],
+   "lagrangian_confirmed": [
+    102686,
+    102686
+   ],
+   "verify_checks": 14699,
+   "violations": 0
+  },
+  "full_count": {
+   "nodes": 2159681,
+   "pre_nodes": 837,
+   "subtrees": 632,
+   "closed": 632,
+   "max_depth": 63,
+   "wall_s_6_threads": 3680,
+   "leaves": {
+    "W": 317138,
+    "E": 262606,
+    "G": 475470,
+    "Q": 1815,
+    "N": 22707,
+    "A": 2
+   },
+   "lagrangian_confirmed": [
+    2517271,
+    2517271
+   ],
+   "radial_confirmed": [
+    4882,
+    5109
+   ],
+   "verify_checks": 22855,
+   "violations": 0,
+   "float_comparison_nodes": 2182725
+  },
+  "lean_scale_at_p6_rates": {
+   "instructions": 9502596,
+   "source_GB": 0.6,
+   "kernel_hours": 20.1,
+   "note": "node count of a sound test; per-node Lean cost for p = 8 not yet measured"
+  },
+  "evidence_for": "LocHyp (hence P8-NONATT via P8R.nonatt_of_loc); not a proof"
+ },
+ "lean_pilot_2026_12_01": {
+  "status": "Lean-checked (AXIOM-AUDITED); not RESEARCH-REVIEWED; a pilot (16 subtrees), not a proof of LocHyp",
+  "checker": {
+   "file": "P8Loc.lean",
+   "sha256": "567fae5b7e265ebeb4576a9ae07a7f58160cc78ec4c996092f479f37fa87ba3e",
+   "theorem": "P8X.runP3_sound",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "strict_check": "verify run-00100, audit run-00101, raw run-00102: PASS",
+   "seconds": 21,
+   "built_by": "parts/build_p8loc.py from NonAttainmentP6/P6Loc.lean"
+  },
+  "pilot": {
+   "file": "P8Pilot.lean",
+   "sha256": "43e4ab2e987596441e6502b2599fc6c2df8724be838f79abf9a98642d598aada",
+   "bytes": 19744943,
+   "theorem_checked": "P8X.p5_good",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "strict_check": "verify run-00103, audit run-00104, raw run-00105: PASS",
+   "seconds_per_compile": [
+    1222,
+    1239
+   ],
+   "threshold": "260300107/10^9",
+   "subtrees": 16,
+   "nodes": 19620,
+   "cpp_nodes": 18344,
+   "fallback_splits": 318,
+   "instructions": 312371,
+   "mix": {
+    "C": 283936,
+    "S": 9802,
+    "A": 8815,
+    "L": 4427,
+    "E": 3590,
+    "W": 1729,
+    "N": 72
+   },
+   "lagrangian_contacts": 37933,
+   "decide_kernel_theorems": 260
+  },
+  "costs": {
+   "kernel_ms_per_node": 61,
+   "kernel_ms_per_instruction": 3.8,
+   "bytes_per_node": 1000,
+   "bytes_per_instruction": 63,
+   "fitted_ms": {
+    "contraction": 1.0,
+    "lagrangian_contact": 10.8,
+    "other": 5.9
+   },
+   "p6_reference": {
+    "ms_per_node": 33,
+    "bytes_per_node": 280
+   }
+  },
+  "extrapolation_full_tree": {
+   "nodes": 2159681,
+   "source_GB": 2.2,
+   "kernel_hours": 37,
+   "with_compact_contraction_encoding_GB": 1.1
+  }
+ },
+ "radial_leaf_2026_12_01": {
+  "status": "AXIOM-AUDITED",
+  "theory": {
+   "file": "P8Rad.lean",
+   "sha256": "38ed824280031c33935f2ae0efda577cddd9ab23b85fcb473a86208ec1628b42",
+   "theorem": "P8Rad.radial_excl",
+   "runs": [
+    "00113",
+    "00114",
+    "00115"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  "bridge": {
+   "file": "parts/p8near_bridge.lean",
+   "sha256": "789c47495575147ab0e43fc67be2dcf74bebc06c3551e270e1c58cc517d811bd",
+   "theorem": "P8N.rad_good"
+  },
+  "pilot": {
+   "file": "P8NearPilot.lean",
+   "sha256": "133e227da4a91b9ac38cb4d37cb639cc0b1c976b69b52ed229c04b6e232b04e2",
+   "bytes": 3127725,
+   "theorem_checked": "P8N.p3_good",
+   "runs": [
+    "00110",
+    "00111",
+    "00112"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "subtrees": [
+    224,
+    624,
+    199,
+    629
+   ],
+   "nodes": 3840,
+   "instructions": 27467,
+   "radial_leaves": 91,
+   "decide_kernel_proofs": 204,
+   "compile_seconds": "1,240"
+  },
+  "certificate": {
+   "x0_bits": 40,
+   "witness_bits": 44,
+   "mu_bits": 24,
+   "X_bits": 20,
+   "rho": "201/10000",
+   "L2": "260300107^2/10^18",
+   "lamH_minus_epsH": 0.0251,
+   "eta": 0.9801,
+   "gamma": 181.804,
+   "gamma_prime": 193.104,
+   "K0_equivalent": 28.6,
+   "epsE": 2.1e-14
+  },
+  "cost": {
+   "global_seconds": 380,
+   "per_radial_leaf_seconds": 5.5,
+   "full_tree_radial_hours": 2.8
+  }
+ },
+ "formal_assembly_2026_12_03": {
+  "status": {
+   "P8Assembly.lean": "AXIOM-AUDITED",
+   "P8AccPilot.lean": "AXIOM-AUDITED"
+  },
+  "assembly": {
+   "file": "P8Assembly.lean",
+   "sha256": "82eec1b54d96d752b064275016d5643bfaf400ba119f276bc565a7aceba65cff",
+   "bytes": 727018,
+   "theorems_checked": {
+    "P8A.nonatt_of_frontier": [
+     "00117",
+     "00118",
+     "00119"
+    ],
+    "P8A.loc_of_frontier": [
+     "00120",
+     "00121",
+     "00122"
+    ],
+    "P8A.acc1_good": [
+     "00123",
+     "00124",
+     "00125"
+    ]
+   },
+   "compile_run": "00116",
+   "compile_seconds": 61,
+   "checkpoint": "S0012",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "threshold": "260300107/10^9",
+   "root_half_width_RT": "260300106/10^9",
+   "anchor_min_sq_separation": "7/25",
+   "frontier_boxes": 632,
+   "pre_nodes": 837,
+   "skeleton_instructions": 5980,
+   "skeleton_mix": {
+    "S": 739,
+    "C": 4212,
+    "A": 289,
+    "E": 59,
+    "W": 46,
+    "N": 3,
+    "R": 632
+   },
+   "frontier_inside_rounded_cpp_boxes": 13,
+   "acceptance": [
+    {
+     "box": "accBox0",
+     "dsym": 0,
+     "pi": [
+      0,
+      3,
+      2,
+      1,
+      5,
+      7,
+      4,
+      6
+     ],
+     "frontier_box": 628
+    },
+    {
+     "box": "accBox1",
+     "dsym": 4,
+     "pi": [
+      0,
+      2,
+      3,
+      1,
+      7,
+      6,
+      5,
+      4
+     ],
+     "frontier_box": 227
+    }
+   ]
+  },
+  "acceptance_pilot": {
+   "file": "P8AccPilot.lean",
+   "sha256": "7e3abafadcd3ef63d6aec7fb694358198b5fa1bef7b1b296c1f37289270b1273",
+   "bytes": 6168116,
+   "theorem_checked": "P8A.nonatt_of_rest",
+   "runs": [
+    "00126",
+    "00127",
+    "00128"
+   ],
+   "compile_seconds": [
+    5813.55,
+    5619.81,
+    5782.93
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "subtrees": {
+    "628": {
+     "nodes": 2677,
+     "instructions": 13761,
+     "radial_leaves": 239,
+     "acceptance_regions": 18,
+     "segments": 48
+    },
+    "227": {
+     "nodes": 6483,
+     "instructions": 30659,
+     "radial_leaves": 416,
+     "acceptance_regions": 3,
+     "segments": 113
+    }
+   },
+   "cpp_resolve_nodes": {
+    "628": 2015,
+    "227": 6625
+   },
+   "cpp_radial_leaves": 472
+  }
+ },
+ "size_reduction_2026_12_03": {
+  "status": {
+   "P8LocC.lean": "AXIOM-AUDITED",
+   "P8CompPilot.lean": "AXIOM-AUDITED"
+  },
+  "checker": {
+   "file": "P8LocC.lean",
+   "sha256": "329f65772ab663e2af438ae6a9a5b6f73528bf46a96ac5a6590a0ca0d5d94a1d",
+   "theorem": "P8X.runC_sound",
+   "runs": [
+    "00129",
+    "00130",
+    "00131"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "compile_seconds": 25
+  },
+  "pilot": {
+   "file": "P8CompPilot.lean",
+   "sha256": "09abcf039bf6402d5ba5c9f2e8b6b5e0c36c70ffba8cccacb3c840d6a5cffeef",
+   "bytes": 12151016,
+   "theorem": "P8A.pilot_good",
+   "runs": [
+    "00135",
+    "00136",
+    "00137"
+   ],
+   "failed_runs_warnings_only": [
+    "00132",
+    "00133",
+    "00134"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "compile_seconds": [
+    2619,
+    2752,
+    2732
+   ],
+   "machine_load": 33,
+   "frontier_boxes": [
+    177,
+    86,
+    126,
+    459,
+    261,
+    83,
+    79,
+    75,
+    2,
+    410,
+    473,
+    48,
+    159,
+    170,
+    165,
+    262,
+    224,
+    624,
+    199,
+    629
+   ],
+   "cpp_nodes": 24378,
+   "exact_nodes": 22146,
+   "exact_nodes_without_lookahead": 60086,
+   "instructions": 325514,
+   "packed_numbers": 326656,
+   "radial_leaves": 76,
+   "certificate_bytes": 10491371,
+   "certificate_bytes_per_node": 474,
+   "literal_bytes_per_node_compact": 451,
+   "literal_bytes_per_node_old_encoding": 919
+  },
+  "projection_remaining_610_boxes": {
+   "lean_GB": 0.95,
+   "kernel_hours": "35-40 single-threaded"
+  },
+  "radial_profile_one_box_seconds": {
+   "radOK": 3.6,
+   "Pvec": 2.7,
+   "rH2": 0.6,
+   "qpVal": 0.5
+  }
+ },
+ "full_program_2026_12_04": {
+  "result": "P8_NONATT proved",
+  "theorem": "P8A.p8_nonatt",
+  "file": "cert/P8Cert/Final.lean",
+  "sha256": "b8ea2e879694266dfa13d62524350716ad15db7d2e31ad7fb895c269a0a04920",
+  "strict_check_runs": [
+   "00138",
+   "00139",
+   "00140"
+  ],
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "checkpoint": "S0015",
+  "conclusion": "PROVED_PENDING_RESEARCH_REVIEW",
+  "frontier_boxes": 632,
+  "exact_nodes": 2242850,
+  "instructions": 31338065,
+  "radial_leaves": 1226,
+  "modules": 277,
+  "lean_bytes": 995000000.0,
+  "module_manifest": "deliverables/p8cert_manifest.sha256",
+  "build": {
+   "modules_ok": 276,
+   "failures": 0,
+   "wall_seconds": 16502,
+   "total_module_seconds": 131858,
+   "max_module_seconds": 1380.1,
+   "concurrency": 8,
+   "library_confirmation": "Build completed successfully (18,844 jobs), 0 warnings, 0 errors"
+  },
+  "cpp_resolve": {
+   "subtrees": 610,
+   "nodes": 2141816,
+   "wall_seconds": 2166
+  },
+  "generation": {
+   "subtrees": 610,
+   "exact_nodes": 2211544,
+   "wall_seconds": 10280,
+   "cpu_hours": 21.5
+  },
+  "settings_approved_2026_12_04": [
+   "lakefile.toml [[lean_lib]] P8Cert",
+   "researchctl MAX_CHECKPOINT_SIZE 2 GiB",
+   ".gitignore Research/AttainmentP8/cert/",
+   "module-library verification protocol"
+  ],
+  "not_proved": "rho_8(Q) = R_MS (optimality of the Melissen-Schuur covering)"
+ }
+}

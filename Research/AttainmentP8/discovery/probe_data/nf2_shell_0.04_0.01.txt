@@ -1,0 +1,6 @@
+leaf2 at MS with zero width: bound - T = 0.000e+00 (np.float64(0.0), np.float64(0.0), np.float64(0.0), 0.0)
+outer 0.04 accept 0.01 lin
+{'nodes': 20000, 'acc': 0, 'L2': 0, 'L1': 9986} resolved 0.0005 open 29 t 212 {'vertex': 241, 'witness': 19759}
+{'nodes': 40000, 'acc': 0, 'L2': 0, 'L1': 19985} resolved 0.0005 open 31 t 438 {'vertex': 241, 'witness': 39759}
+{'nodes': 60000, 'acc': 0, 'L2': 0, 'L1': 29986} resolved 0.0005 open 29 t 657 {'vertex': 241, 'witness': 59759}
+{'nodes': 100000, 'acc': 0, 'L2': 12, 'L1': 49975} resolved 0.0005 open 27 t 1112 {'vertex': 241, 'witness': 99747}

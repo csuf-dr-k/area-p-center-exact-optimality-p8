@@ -1,0 +1,2 @@
+root half-width 0.004 accept half-width 0.0 split look
+{'leaf': 1, 'acc': 0, 'nodes': 1, 'maxd': 0, 'sec': 0.0, 'resolved': np.float64(1.0)}

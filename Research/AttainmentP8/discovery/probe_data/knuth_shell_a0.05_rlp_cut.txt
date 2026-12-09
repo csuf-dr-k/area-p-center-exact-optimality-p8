@@ -1,0 +1,8 @@
+paths 1500  depth: min 4 median 8 max 22   leaf types {'G': 1410, 'W': 70, 'E': 20}
+Knuth estimate of tree size: mean 1.440e+04 +- 5.7e+03 (s.e.)  median path estimate 5.110e+02  max 8.389e+06
+deepest paths (depth, leaf, sup-dist of final box centre to nearest MS acceptance centre): [(22, 'G', 0.0275), (19, 'G', 0.0381), (19, 'G', 0.035), (18, 'G', 0.035), (18, 'G', 0.0381), (18, 'G', 0.0375), (18, 'G', 0.0375), (18, 'G', 0.034), (17, 'G', 0.0381), (17, 'G', 0.0327)]
+wall 217s
+paths 1500  depth: min 4 median 13 max 51   leaf types {'G': 1288, 'W': 130, 'E': 73, 'Q': 9}
+Knuth estimate of tree size: mean 8.724e+04 +- 5.1e+04 (s.e.)  median path estimate 2.345e+03  max 7.535e+07
+deepest paths (depth, leaf, sup-dist of final box centre to nearest MS acceptance centre): [(51, 'Q', 0.0116), (37, 'G', 0.015), (37, 'G', 0.015), (36, 'G', 0.0261), (35, 'G', 0.0144), (35, 'G', 0.0252), (35, 'G', 0.0144), (34, 'G', 0.0145), (34, 'G', 0.013), (33, 'G', 0.0262)]
+wall 272s

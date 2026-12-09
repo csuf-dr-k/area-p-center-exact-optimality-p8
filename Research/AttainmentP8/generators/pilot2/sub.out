@@ -1,0 +1,23 @@
+sub: 20 root boxes; split look16 lookk 16 wfrac 0.1 rig 1 anch 1 verify 0
+SUBTREE 1/20 i=0 nodes 483 capped 0 open 0 maxd 27 sec 5.3
+SUBTREE 2/20 i=1 nodes 1317 capped 0 open 0 maxd 29 sec 11.4
+SUBTREE 3/20 i=6 nodes 721 capped 0 open 0 maxd 34 sec 6.2
+SUBTREE 4/20 i=7 nodes 261 capped 0 open 0 maxd 26 sec 2.7
+SUBTREE 5/20 i=9 nodes 509 capped 0 open 0 maxd 24 sec 4.4
+SUBTREE 6/20 i=10 nodes 201 capped 0 open 0 maxd 17 sec 2.0
+SUBTREE 7/20 i=3 nodes 2397 capped 0 open 0 maxd 35 sec 20.8
+SUBTREE 8/20 i=8 nodes 1189 capped 0 open 0 maxd 34 sec 9.3
+SUBTREE 9/20 i=2 nodes 2895 capped 0 open 0 maxd 38 sec 21.3
+SUBTREE 10/20 i=13 nodes 283 capped 0 open 0 maxd 22 sec 2.7
+SUBTREE 11/20 i=14 nodes 321 capped 0 open 0 maxd 21 sec 2.6
+SUBTREE 12/20 i=11 nodes 621 capped 0 open 0 maxd 24 sec 4.5
+SUBTREE 13/20 i=4 nodes 2483 capped 0 open 0 maxd 28 sec 25.5
+SUBTREE 14/20 i=15 nodes 341 capped 0 open 0 maxd 30 sec 3.8
+SUBTREE 15/20 i=16 nodes 639 capped 0 open 0 maxd 47 sec 4.9
+SUBTREE 16/20 i=5 nodes 3211 capped 0 open 0 maxd 35 sec 29.0
+SUBTREE 17/20 i=17 nodes 763 capped 0 open 0 maxd 47 sec 5.6
+SUBTREE 18/20 i=19 nodes 863 capped 0 open 0 maxd 43 sec 5.9
+SUBTREE 19/20 i=18 nodes 2195 capped 0 open 0 maxd 39 sec 17.2
+SUBTREE 20/20 i=12 nodes 2685 capped 0 open 0 maxd 31 sec 23.6
+TOTAL nodes 24378 (+0 pre = 24378) W 2519 E 2489 G 6862 Q 76 N 253 A 0 capped_subtrees 0 open 0 maxdepth 47 subtrees 20 wall 44s
+RIGOR lag_float_pass 34555 lag_rig_pass 34555 radial_screen_pass 155 radial_rig_calls 155 radial_rig_pass 155 (H 155 diag 0 iso 0) verify_checked 0 violations 0 near 0

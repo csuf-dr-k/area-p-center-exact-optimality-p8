@@ -1,0 +1,5 @@
+Original repository: area-p-center-exact-optimality-p8
+Original Git commit: ce4e1d83def0331a71f68c29167630e868428bcc
+Export method: git archive
+Original Git history is not included.
+Verified Lean sources are unchanged.

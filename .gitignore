@@ -1,0 +1,28 @@
+# Lean build artifacts and caches
+/.lake/
+*.olean
+*.ilean
+*.olean.server
+*.olean.private
+*.ilean.server
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Local automation artifacts
+**/.autonomy/checkpoints/
+**/.autonomy/events.jsonl
+**/.autonomy/lock
+
+# Compiled C++ executables
+/Research/AttainmentP8/discovery/loc8
+/Research/AttainmentP8/discovery/loc8r
+/Research/AttainmentP8/discovery/loc8x
+
+# Locally restored oversized computational certificates
+/Research/AttainmentP8/generators/full/gen/0.pkl
+/Research/AttainmentP8/generators/full/gen/1.pkl
+
+# Redundant local export archives
+/Research/ExactOptimalityP8/deliverables.zip

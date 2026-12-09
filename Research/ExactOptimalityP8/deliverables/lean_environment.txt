@@ -1,0 +1,23 @@
+# Lean environment for ExactOptimalityP8 (recorded 2026-12-06 UTC)
+
+$ nice -n 19 lake env lean --version
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+
+$ nice -n 19 lake --version
+Lake version 5.0.0-src+0b77e12 (Lean version 4.37.0-rc1)
+
+$ cat lean-toolchain
+leanprover/lean4:v4.37.0-rc1
+
+mathlib entry of lake-manifest.json:
+  mathlib 31ce06eaadf4a200c0e1407c5f10953cf606b8f8 v4.37.0-rc1
+
+$ nice -n 19 lake build --no-build P8Cert.Final:olean
+All targets up-to-date (18843 jobs).
+(exit 0)
+
+$ cd Research/AttainmentP8/cert && nice -n 19 sha256sum -c ../deliverables/p8cert_manifest.sha256
+277 files OK (exit 0)
+
+sha256 of the P8Cert manifest:
+36b695fb04c31f772e2dd2eacef4286a9858e3bc5b0488514b8cf0d60d8a66c1  Research/AttainmentP8/deliverables/p8cert_manifest.sha256

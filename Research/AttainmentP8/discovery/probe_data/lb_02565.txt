@@ -1,0 +1,1 @@
+L=0.25650 DONE nodes=393959 wits=56027 cons=6046187 spls=196979 maxdepth=50 time=752.3s

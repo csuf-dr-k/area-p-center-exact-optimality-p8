@@ -1,0 +1,460 @@
+{
+ "subtrees": {
+  "177": {
+   "nodes": 493,
+   "instructions": 10743,
+   "counts": {
+    "S": 246,
+    "C": 9960,
+    "E": 141,
+    "A": 290,
+    "W": 64,
+    "N": 3,
+    "L": 39
+   },
+   "radial": 0,
+   "segments": 9,
+   "compact": {
+    "C1": 9960,
+    "A1": 317
+   },
+   "bytes": 323095,
+   "packed": 10779,
+   "old_format_instr_bytes": 656934,
+   "old_format_instr": 10752
+  },
+  "86": {
+   "nodes": 1385,
+   "instructions": 23286,
+   "counts": {
+    "C": 21009,
+    "S": 692,
+    "A": 892,
+    "E": 263,
+    "L": 291,
+    "W": 137,
+    "N": 2
+   },
+   "radial": 0,
+   "segments": 13,
+   "compact": {
+    "C1": 21009,
+    "A1": 983
+   },
+   "bytes": 705364,
+   "packed": 23390,
+   "old_format_instr_bytes": 1431287,
+   "old_format_instr": 23299
+  },
+  "126": {
+   "nodes": 2085,
+   "instructions": 20264,
+   "counts": {
+    "C": 18027,
+    "S": 1042,
+    "A": 152,
+    "E": 127,
+    "L": 863,
+    "W": 53
+   },
+   "radial": 0,
+   "segments": 27,
+   "compact": {
+    "A1": 153,
+    "C1": 18027
+   },
+   "bytes": 716520,
+   "packed": 20292,
+   "old_format_instr_bytes": 1330008,
+   "old_format_instr": 20291
+  },
+  "459": {
+   "nodes": 1371,
+   "instructions": 12808,
+   "counts": {
+    "S": 685,
+    "C": 10969,
+    "E": 45,
+    "A": 468,
+    "W": 23,
+    "L": 618
+   },
+   "radial": 0,
+   "segments": 23,
+   "compact": {
+    "C1": 10969,
+    "A1": 483
+   },
+   "bytes": 456425,
+   "packed": 12846,
+   "old_format_instr_bytes": 836934,
+   "old_format_instr": 12831
+  },
+  "261": {
+   "nodes": 2543,
+   "instructions": 48863,
+   "counts": {
+    "S": 1271,
+    "C": 44084,
+    "A": 2236,
+    "E": 427,
+    "L": 561,
+    "W": 253,
+    "N": 31
+   },
+   "radial": 0,
+   "segments": 30,
+   "compact": {
+    "C1": 44084,
+    "A1": 2596
+   },
+   "bytes": 1490535,
+   "packed": 49253,
+   "old_format_instr_bytes": 3026684,
+   "old_format_instr": 48893
+  },
+  "83": {
+   "nodes": 3381,
+   "instructions": 55904,
+   "counts": {
+    "S": 1690,
+    "C": 51766,
+    "E": 900,
+    "A": 757,
+    "L": 377,
+    "W": 409,
+    "N": 5
+   },
+   "radial": 0,
+   "segments": 32,
+   "compact": {
+    "C1": 51766,
+    "A1": 789
+   },
+   "bytes": 1678677,
+   "packed": 55968,
+   "old_format_instr_bytes": 3415299,
+   "old_format_instr": 55936
+  },
+  "79": {
+   "nodes": 735,
+   "instructions": 11843,
+   "counts": {
+    "C": 10910,
+    "S": 367,
+    "A": 198,
+    "E": 198,
+    "W": 103,
+    "N": 6,
+    "L": 61
+   },
+   "radial": 0,
+   "segments": 9,
+   "compact": {
+    "A1": 211,
+    "C1": 10910
+   },
+   "bytes": 355489,
+   "packed": 11865,
+   "old_format_instr_bytes": 720496,
+   "old_format_instr": 11852
+  },
+  "75": {
+   "nodes": 265,
+   "instructions": 5010,
+   "counts": {
+    "S": 132,
+    "C": 4551,
+    "A": 194,
+    "W": 38,
+    "E": 89,
+    "L": 5,
+    "N": 1
+   },
+   "radial": 0,
+   "segments": 1,
+   "compact": {
+    "C1": 4551,
+    "A1": 199
+   },
+   "bytes": 144798,
+   "packed": 5015,
+   "old_format_instr_bytes": 301845,
+   "old_format_instr": 5010
+  },
+  "2": {
+   "nodes": 1249,
+   "instructions": 19548,
+   "counts": {
+    "A": 142,
+    "C": 18157,
+    "S": 624,
+    "W": 97,
+    "E": 256,
+    "L": 271,
+    "N": 1
+   },
+   "radial": 0,
+   "segments": 21,
+   "compact": {
+    "C1": 18157,
+    "A1": 148
+   },
+   "bytes": 609095,
+   "packed": 19575,
+   "old_format_instr_bytes": 1213255,
+   "old_format_instr": 19569
+  },
+  "410": {
+   "nodes": 523,
+   "instructions": 10130,
+   "counts": {
+    "C": 9498,
+    "A": 109,
+    "S": 261,
+    "W": 80,
+    "L": 68,
+    "E": 114
+   },
+   "radial": 0,
+   "segments": 3,
+   "compact": {
+    "A1": 112,
+    "C1": 9498
+   },
+   "bytes": 305712,
+   "packed": 10136,
+   "old_format_instr_bytes": 625897,
+   "old_format_instr": 10133
+  },
+  "473": {
+   "nodes": 205,
+   "instructions": 5151,
+   "counts": {
+    "C": 4616,
+    "S": 102,
+    "A": 330,
+    "W": 42,
+    "E": 48,
+    "N": 6,
+    "L": 7
+   },
+   "radial": 0,
+   "segments": 1,
+   "compact": {
+    "C1": 4616,
+    "A1": 426
+   },
+   "bytes": 149308,
+   "packed": 5247,
+   "old_format_instr_bytes": 311793,
+   "old_format_instr": 5151
+  },
+  "48": {
+   "nodes": 639,
+   "instructions": 8846,
+   "counts": {
+    "A": 388,
+    "C": 7819,
+    "S": 319,
+    "W": 32,
+    "E": 57,
+    "L": 231
+   },
+   "radial": 0,
+   "segments": 14,
+   "compact": {
+    "C1": 7819,
+    "A1": 403
+   },
+   "bytes": 292259,
+   "packed": 8875,
+   "old_format_instr_bytes": 561511,
+   "old_format_instr": 8860
+  },
+  "159": {
+   "nodes": 2781,
+   "instructions": 48954,
+   "counts": {
+    "C": 44561,
+    "S": 1390,
+    "A": 1612,
+    "W": 235,
+    "E": 546,
+    "L": 603,
+    "N": 7
+   },
+   "radial": 0,
+   "segments": 33,
+   "compact": {
+    "A1": 1704,
+    "C1": 44561
+   },
+   "bytes": 1506513,
+   "packed": 49079,
+   "old_format_instr_bytes": 3042688,
+   "old_format_instr": 48987
+  },
+  "170": {
+   "nodes": 285,
+   "instructions": 6184,
+   "counts": {
+    "C": 5662,
+    "S": 142,
+    "A": 237,
+    "E": 55,
+    "W": 36,
+    "L": 49,
+    "N": 3
+   },
+   "radial": 0,
+   "segments": 7,
+   "compact": {
+    "A1": 245,
+    "C1": 5662
+   },
+   "bytes": 190059,
+   "packed": 6199,
+   "old_format_instr_bytes": 381052,
+   "old_format_instr": 6191
+  },
+  "165": {
+   "nodes": 331,
+   "instructions": 5678,
+   "counts": {
+    "C": 5096,
+    "A": 251,
+    "S": 165,
+    "W": 15,
+    "E": 56,
+    "L": 95
+   },
+   "radial": 0,
+   "segments": 6,
+   "compact": {
+    "C1": 5096,
+    "A1": 257
+   },
+   "bytes": 180630,
+   "packed": 5690,
+   "old_format_instr_bytes": 356006,
+   "old_format_instr": 5684
+  },
+  "262": {
+   "nodes": 345,
+   "instructions": 7486,
+   "counts": {
+    "C": 6975,
+    "S": 172,
+    "A": 166,
+    "W": 32,
+    "E": 59,
+    "L": 79,
+    "N": 3
+   },
+   "radial": 0,
+   "segments": 12,
+   "compact": {
+    "C1": 6975,
+    "A1": 196
+   },
+   "bytes": 238128,
+   "packed": 7528,
+   "old_format_instr_bytes": 467786,
+   "old_format_instr": 7498
+  },
+  "224": {
+   "nodes": 651,
+   "instructions": 5039,
+   "counts": {
+    "A": 79,
+    "C": 4309,
+    "S": 325,
+    "E": 35,
+    "W": 16,
+    "L": 268,
+    "Q": 7
+   },
+   "radial": 7,
+   "segments": 11,
+   "compact": {
+    "A1": 79,
+    "C1": 4309
+   },
+   "bytes": 206150,
+   "packed": 5050,
+   "old_format_instr_bytes": 337395,
+   "old_format_instr": 5050
+  },
+  "624": {
+   "nodes": 767,
+   "instructions": 5515,
+   "counts": {
+    "A": 149,
+    "C": 4599,
+    "S": 383,
+    "W": 8,
+    "E": 41,
+    "L": 303,
+    "Q": 32
+   },
+   "radial": 32,
+   "segments": 21,
+   "compact": {
+    "A1": 151,
+    "C1": 4599
+   },
+   "bytes": 280889,
+   "packed": 5538,
+   "old_format_instr_bytes": 364078,
+   "old_format_instr": 5536
+  },
+  "199": {
+   "nodes": 1247,
+   "instructions": 9271,
+   "counts": {
+    "S": 623,
+    "C": 7788,
+    "A": 236,
+    "E": 43,
+    "W": 18,
+    "L": 563
+   },
+   "radial": 0,
+   "segments": 32,
+   "compact": {
+    "A1": 243,
+    "C1": 7788
+   },
+   "bytes": 369263,
+   "packed": 9310,
+   "old_format_instr_bytes": 630016,
+   "old_format_instr": 9303
+  },
+  "629": {
+   "nodes": 865,
+   "instructions": 4991,
+   "counts": {
+    "S": 432,
+    "C": 3958,
+    "A": 168,
+    "E": 21,
+    "L": 362,
+    "N": 3,
+    "W": 10,
+    "Q": 37
+   },
+   "radial": 37,
+   "segments": 27,
+   "compact": {
+    "C1": 3958,
+    "A1": 171
+   },
+   "bytes": 292462,
+   "packed": 5021,
+   "old_format_instr_bytes": 343239,
+   "old_format_instr": 5018
+  }
+ },
+ "certificate_bytes": 10491371
+}

@@ -1,0 +1,21 @@
+Environment for Research/AttainmentP8 (recorded 2026-11-28)
+
+$ lean --version
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+$ lake --version
+Lake version 5.0.0-src+0b77e12 (Lean version 4.37.0-rc1)
+lean-toolchain: leanprover/lean4:v4.37.0-rc1
+Mathlib rev (lake-manifest.json):
+   "inputRev": "v4.37.0-rc1",
+Project git HEAD: e50a0e59ec3e51c03727b658da854dd410780cfd (AttainmentP8 sources are untracked; nothing committed)
+
+Build: /usr/bin/python3 Research/AttainmentP8/parts/build_main.py Family.lean.part  (P8Main.lean = Core.lean through 'end PC' + parts/Family.lean.part + parts/footer.lean.part)
+Compile: lake env lean Research/AttainmentP8/P8Main.lean   (run-00044: exit 0, PASS, 25.2 s, no warnings)
+Strict check per theorem: /usr/bin/python3 tools/researchctl.py check Research/AttainmentP8 --file P8Main.lean --theorem <name>
+  = ./verify.sh + ./audit_theorem.sh + independent raw '#print axioms' on a temporary copy (runs 00045-00077)
+Discovery tools (untrusted, not part of the proof): ~/miniconda3/envs/py311/bin/python3 -I (mpmath 1.3.0, sympy 1.13.3, numpy 2.4.4, scipy 1.17.1)
+
+2026-11-30: P8Robust.lean built with
+  /usr/bin/python3 Research/AttainmentP8/parts/build_main.py --out P8Robust.lean --footer footer_robust.lean.part Family.lean.part Robust.lean.part
+  (Core.lean through 'end PC' + Family + Robust + footer_robust). Same toolchain; no configuration change.
+  The extended build_main.py reproduces P8Main.lean byte-for-byte (sha256 3ff8f3be...cea579) with default options.

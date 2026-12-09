@@ -1,0 +1,7 @@
+========================================
+Lean Theorem Audit
+File: Research/ExactOptimalityP8/P8EMain.lean
+Theorem: P8E.bridge
+========================================
+'P8E.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+RESULT: PASSED (no unauthorized axioms)

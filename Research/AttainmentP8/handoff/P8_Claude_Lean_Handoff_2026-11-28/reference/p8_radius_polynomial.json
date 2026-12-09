@@ -1,0 +1,52 @@
+{
+  "name": "Melissen-Schuur 1996 p=8 candidate circle-cover radius polynomial",
+  "polynomial_variable": "r",
+  "coefficient_order": "ascending powers, coefficient[k] multiplies r^k",
+  "coefficients": [
+    16,
+    -448,
+    5312,
+    -42400,
+    275368,
+    -1149520,
+    1983264,
+    1454904,
+    -9608359,
+    40979416,
+    -156419796,
+    -85939696,
+    1520647364,
+    -1614074304,
+    -2118065856,
+    4165942016,
+    -20361006976,
+    48683897856,
+    60092338176,
+    -266335027200,
+    25000870912,
+    495949447168,
+    -104762015744,
+    -583206961152,
+    -187925004288,
+    974294876160,
+    -69986156544,
+    -684913065984,
+    309841625088
+  ],
+  "degree": 28,
+  "bracket": {
+    "lower": {
+      "numerator": 260300105886,
+      "denominator": 1000000000000
+    },
+    "upper": {
+      "numerator": 260300105887,
+      "denominator": 1000000000000
+    }
+  },
+  "approximate_root": "0.2603001058865249436705086465516306037758440710598869179076226365",
+  "source": "J.B.M. Melissen and P.C. Schuur, Improved Coverings of a Square with Six and Eight Equal Circles, Electronic Journal of Combinatorics 3 (1996) R32, Section 3.2, pp. 4-5, Fig. 3b",
+  "status": "candidate upper-bound radius; no proof of global p=8 area optimality or finite attainment is claimed",
+  "checked": "Independently exact-rational endpoint signs and exact rational interval Horner bound -33 < P'(r) < -32 throughout the rational bracket; reproducible by scripts/check_candidate_polynomial.py; not yet formalized in Lean",
+  "not_checked": "full Lean root certificate; algebraic center-coordinate branch; exact full-square coverage; global optimality; finite witness"
+}

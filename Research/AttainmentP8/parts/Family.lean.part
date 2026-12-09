@@ -1,0 +1,565 @@
+
+/-! # Part II — the Melissen–Schuur (1996) symmetric eight-disk family
+
+Configurations `msC a b c d` (two reflection axes): a 4-orbit `(a,b)`, the axis pairs
+`(c,1/2),(1-c,1/2)` and `(1/2,d),(1/2,1-d)`.  `MSFam a b c d R` is a small parameter box
+together with the four contact inequalities of Fig. 3b:
+
+* corner            `(0,0)`      within `R` of `(a,b)`:   `a² + b² ≤ R²`
+* left-edge point   `(0,2b)`     within `R` of `(c,1/2)`: `c² + (2b-1/2)² ≤ R²`
+* bottom-edge point `(2a,0)`     within `R` of `(1/2,d)`: `(2a-1/2)² + d² ≤ R²`
+* axis point        `(c+R,1/2)`  within `R` of `(1/2,d)`: `(c+R-1/2)² + (1/2-d)² ≤ R²`
+
+`R_MS` is the least radius of the family (it exists by compactness).  No degree-28
+algebra is used anywhere: tight contacts enter only through these inequalities.
+-/
+
+namespace P8F
+
+open PC
+
+/-- Orientation (twice the signed area) of `p q x`. -/
+def orient (p q x : Pt) : ℝ := (q.1 - p.1) * (x.2 - p.2) - (q.2 - p.2) * (x.1 - p.1)
+
+lemma orient_swap (V q x : Pt) : orient q V x = - orient V q x := by
+  unfold orient; ring
+
+lemma tri_sum (V p q x : Pt) :
+    orient p q x + orient q V x + orient V p x = orient V p q := by
+  unfold orient; ring
+
+lemma tri_fst (V p q x : Pt) :
+    orient V p q * x.1 = orient p q x * V.1 + orient q V x * p.1 + orient V p x * q.1 := by
+  unfold orient; ring
+
+lemma tri_snd (V p q x : Pt) :
+    orient V p q * x.2 = orient p q x * V.2 + orient q V x * p.2 + orient V p x * q.2 := by
+  unfold orient; ring
+
+/-- Scaled barycentric (weighted-variance) identity for a triangle. -/
+lemma tri_identity (V p q x C : Pt) :
+    orient V p q * (orient p q x * sqd V C + orient q V x * sqd p C + orient V p x * sqd q C)
+      - orient V p q ^ 2 * sqd x C
+    = orient p q x * orient q V x * sqd V p + orient q V x * orient V p x * sqd p q
+      + orient V p x * orient p q x * sqd q V := by
+  unfold orient sqd; ring
+
+/-- **Strict fan-triangle lemma.**  Let `(V,p,q)` be a counterclockwise triangle containing `x`.
+If `V` lies strictly inside the closed `R`-disk about `C` and `p, q` lie in it, then `x`
+lies strictly inside, unless `x` is one of the outer vertices `p`, `q`. -/
+lemma fan_tri {V p q x C : Pt} {R : ℝ}
+    (hD : 0 < orient V p q) (hwV : 0 ≤ orient p q x) (hwp : 0 ≤ orient q V x)
+    (hwq : 0 ≤ orient V p x) (hV : sqd V C < R ^ 2) (hp : sqd p C ≤ R ^ 2)
+    (hq : sqd q C ≤ R ^ 2) : sqd x C < R ^ 2 ∨ x = p ∨ x = q := by
+  have hsum := tri_sum V p q x
+  have hid := tri_identity V p q x C
+  have h1 := tri_fst V p q x
+  have h2 := tri_snd V p q x
+  have sVp := sqd_nonneg V p
+  have spq := sqd_nonneg p q
+  have sqV := sqd_nonneg q V
+  have hpC : orient q V x * sqd p C ≤ orient q V x * R ^ 2 := mul_le_mul_of_nonneg_left hp hwp
+  have hqC : orient V p x * sqd q C ≤ orient V p x * R ^ 2 := mul_le_mul_of_nonneg_left hq hwq
+  rcases hwV.lt_or_eq with hV0 | hV0
+  · left
+    have hVC : orient p q x * sqd V C < orient p q x * R ^ 2 := mul_lt_mul_of_pos_left hV hV0
+    have hS : orient p q x * sqd V C + orient q V x * sqd p C + orient V p x * sqd q C
+        < orient V p q * R ^ 2 := by
+      rw [← hsum]; linarith
+    have hP : 0 ≤ orient p q x * orient q V x * sqd V p + orient q V x * orient V p x * sqd p q
+        + orient V p x * orient p q x * sqd q V := by positivity
+    have key : orient V p q ^ 2 * sqd x C < orient V p q ^ 2 * R ^ 2 := by
+      have := mul_lt_mul_of_pos_left hS hD
+      nlinarith
+    exact lt_of_mul_lt_mul_left key (sq_nonneg _)
+  · rcases hwp.lt_or_eq with hp0 | hp0
+    · rcases hwq.lt_or_eq with hq0 | hq0
+      · left
+        have hpq : 0 < sqd p q := by
+          rcases (sqd_nonneg p q).lt_or_eq with h | h
+          · exact h
+          · exfalso
+            have hz : sqd p q = 0 := h.symm
+            unfold sqd at hz
+            have e1 : (p.1 - q.1) ^ 2 = 0 := by
+              nlinarith [sq_nonneg (p.1 - q.1), sq_nonneg (p.2 - q.2)]
+            have e2 : (p.2 - q.2) ^ 2 = 0 := by
+              nlinarith [sq_nonneg (p.1 - q.1), sq_nonneg (p.2 - q.2)]
+            have f1 : p.1 = q.1 := by
+              have := (pow_eq_zero_iff two_ne_zero).mp e1; linarith
+            have f2 : p.2 = q.2 := by
+              have := (pow_eq_zero_iff two_ne_zero).mp e2; linarith
+            have : orient V p q = 0 := by unfold orient; rw [f1, f2]; ring
+            linarith
+        have hS : orient q V x * sqd p C + orient V p x * sqd q C ≤ orient V p q * R ^ 2 := by
+          rw [← hsum, ← hV0]; linarith
+        have hP : 0 < orient q V x * orient V p x * sqd p q := by positivity
+        have key : orient V p q ^ 2 * sqd x C < orient V p q ^ 2 * R ^ 2 := by
+          have := mul_le_mul_of_nonneg_left hS hD.le
+          rw [← hV0] at hid
+          nlinarith
+        exact lt_of_mul_lt_mul_left key (sq_nonneg _)
+      · -- weight of `q` vanishes: `x = p`
+        right; left
+        have hw : orient q V x = orient V p q := by linarith
+        apply Prod.ext
+        · have : orient V p q * x.1 = orient V p q * p.1 := by
+            rw [h1, ← hV0, ← hq0, hw]; ring
+          exact mul_left_cancel₀ hD.ne' this
+        · have : orient V p q * x.2 = orient V p q * p.2 := by
+            rw [h2, ← hV0, ← hq0, hw]; ring
+          exact mul_left_cancel₀ hD.ne' this
+    · -- weight of `p` vanishes: `x = q`
+      right; right
+      have hw : orient V p x = orient V p q := by linarith
+      apply Prod.ext
+      · have : orient V p q * x.1 = orient V p q * q.1 := by
+          rw [h1, ← hV0, ← hp0, hw]; ring
+        exact mul_left_cancel₀ hD.ne' this
+      · have : orient V p q * x.2 = orient V p q * q.2 := by
+          rw [h2, ← hV0, ← hp0, hw]; ring
+        exact mul_left_cancel₀ hD.ne' this
+
+/-- Cyclic sign lemma for a seven-ray fan whose rays positively span the plane. -/
+lemma fan7 {s0 s1 s2 s3 s4 s5 s6 : ℝ}
+    (hsum : 2 / 15 * s0 + 1 / 5 * s2 + 2 / 5 * s3 + 4 / 15 * s5 = 0) :
+    (0 ≤ s0 ∧ s1 ≤ 0) ∨ (0 ≤ s1 ∧ s2 ≤ 0) ∨ (0 ≤ s2 ∧ s3 ≤ 0) ∨ (0 ≤ s3 ∧ s4 ≤ 0) ∨
+      (0 ≤ s4 ∧ s5 ≤ 0) ∨ (0 ≤ s5 ∧ s6 ≤ 0) ∨ (0 ≤ s6 ∧ s0 ≤ 0) := by
+  by_contra hcon
+  simp only [not_or, not_and, not_le] at hcon
+  obtain ⟨h0, h1, h2, h3, h4, h5, h6⟩ := hcon
+  rcases le_or_gt 0 s0 with H | H
+  · have g1 := h0 H
+    have g2 := h1 g1.le
+    have g3 := h2 g2.le
+    have g4 := h3 g3.le
+    have g5 := h4 g4.le
+    linarith
+  · have n6 : s6 < 0 := by
+      by_contra hc; push Not at hc; linarith [h6 hc]
+    have n5 : s5 < 0 := by
+      by_contra hc; push Not at hc; linarith [h5 hc]
+    have n4 : s4 < 0 := by
+      by_contra hc; push Not at hc; linarith [h4 hc]
+    have n3 : s3 < 0 := by
+      by_contra hc; push Not at hc; linarith [h3 hc]
+    have n2 : s2 < 0 := by
+      by_contra hc; push Not at hc; linarith [h2 hc]
+    linarith
+
+/-- The Melissen–Schuur symmetric configuration. -/
+noncomputable def msC (a b c d : ℝ) : Fin 8 → Pt :=
+  ![(a, b), (1 - a, b), (a, 1 - b), (1 - a, 1 - b), (c, 1 / 2), (1 - c, 1 / 2), (1 / 2, d),
+    (1 / 2, 1 - d)]
+
+/-- The Melissen–Schuur family: parameter box and the four contact inequalities. -/
+def MSFam (a b c d R : ℝ) : Prop :=
+  1 / 5 ≤ a ∧ a ≤ 11 / 50 ∧ 3 / 20 ≤ b ∧ b ≤ 4 / 25 ∧ 17 / 100 ≤ c ∧ c ≤ 19 / 100 ∧
+  49 / 200 ≤ d ∧ d ≤ 1 / 4 ∧ 13 / 50 ≤ R ∧ R ≤ 261 / 1000 ∧
+  a ^ 2 + b ^ 2 ≤ R ^ 2 ∧ c ^ 2 + (2 * b - 1 / 2) ^ 2 ≤ R ^ 2 ∧
+  (2 * a - 1 / 2) ^ 2 + d ^ 2 ≤ R ^ 2 ∧ (c + R - 1 / 2) ^ 2 + (1 / 2 - d) ^ 2 ≤ R ^ 2
+
+/-- Common apex of the seven fan triangles in the quarter square. -/
+noncomputable def fanV : Pt := (3 / 10, 1 / 3)
+
+/-- Generic sector step: from the two sign conditions of a fan sector to `fan_tri`. -/
+lemma sector {V p q x C : Pt} {R : ℝ} (hD : 0 < orient V p q) (hw : 0 ≤ orient p q x)
+    (s0 : 0 ≤ orient V p x) (s1 : orient V q x ≤ 0) (hV : sqd V C < R ^ 2)
+    (hp : sqd p C ≤ R ^ 2) (hq : sqd q C ≤ R ^ 2) : sqd x C < R ^ 2 ∨ x = p ∨ x = q :=
+  fan_tri hD hw (by rw [orient_swap]; linarith) s0 hV hp hq
+
+/-- Strict vertex facts of the fan (uniform over the parameter box). -/
+lemma fan_strict {a b c d R : ℝ} (h : MSFam a b c d R) :
+    sqd fanV (a, b) < R ^ 2 ∧ sqd fanV (c, 1 / 2) < R ^ 2 ∧ sqd fanV (1 / 2, d) < R ^ 2 ∧
+    sqd ((1 / 2 : ℝ), (0 : ℝ)) (1 / 2, d) < R ^ 2 ∧
+    sqd ((1 / 2 : ℝ), (1 / 2 : ℝ)) (1 / 2, d) < R ^ 2 ∧
+    sqd ((0 : ℝ), (1 / 2 : ℝ)) (c, 1 / 2) < R ^ 2 := by
+  obtain ⟨ha1, ha2, hb1, hb2, hc1, hc2, hd1, hd2, hR1, -⟩ := h
+  have hRR : (13 / 50 : ℝ) ^ 2 ≤ R ^ 2 := pow_le_pow_left₀ (by norm_num) hR1 2
+  have ka := mul_nonneg (sub_nonneg.2 ha1) (sub_nonneg.2 ha2)
+  have kb := mul_nonneg (sub_nonneg.2 hb1) (sub_nonneg.2 hb2)
+  have kc := mul_nonneg (sub_nonneg.2 hc1) (sub_nonneg.2 hc2)
+  have kd := mul_nonneg (sub_nonneg.2 hd1) (sub_nonneg.2 hd2)
+  simp only [sqd, fanV]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
+
+/-- **Quarter-square lemma.**  Every point of `[0,1/2]²` is strictly inside one of the disks
+about `(a,b)`, `(c,1/2)`, `(1/2,d)`, or is one of the four contact points. -/
+lemma quarter {a b c d R : ℝ} (h : MSFam a b c d R) {x : Pt}
+    (hx1 : 0 ≤ x.1) (hx2 : x.1 ≤ 1 / 2) (hy1 : 0 ≤ x.2) (hy2 : x.2 ≤ 1 / 2) :
+    sqd x (a, b) < R ^ 2 ∨ sqd x (c, 1 / 2) < R ^ 2 ∨ sqd x (1 / 2, d) < R ^ 2 ∨
+      x = (0, 0) ∨ x = (0, 2 * b) ∨ x = (2 * a, 0) ∨ x = (c + R, 1 / 2) := by
+  obtain ⟨vA, vL, vB, pB2, pB3, pL5⟩ := fan_strict h
+  obtain ⟨ha1, ha2, hb1, hb2, hc1, hc2, hd1, hd2, hR1, hR2, I1, I2, I3, I4⟩ := h
+  -- closed-disk facts at the boundary vertices of the fan
+  have pA0 : sqd ((0 : ℝ), (0 : ℝ)) (a, b) ≤ R ^ 2 := by simp only [sqd]; linarith
+  have pA1 : sqd (2 * a, (0 : ℝ)) (a, b) ≤ R ^ 2 := by simp only [sqd]; linarith
+  have pA6 : sqd ((0 : ℝ), 2 * b) (a, b) ≤ R ^ 2 := by simp only [sqd]; linarith
+  have pB1 : sqd (2 * a, (0 : ℝ)) (1 / 2, d) ≤ R ^ 2 := by simp only [sqd]; linarith
+  have pB4 : sqd (c + R, (1 / 2 : ℝ)) (1 / 2, d) ≤ R ^ 2 := by simp only [sqd]; linarith
+  have pL4 : sqd (c + R, (1 / 2 : ℝ)) (c, 1 / 2) ≤ R ^ 2 := by simp only [sqd]; linarith
+  have pL6 : sqd ((0 : ℝ), 2 * b) (c, 1 / 2) ≤ R ^ 2 := by simp only [sqd]; linarith
+  -- the seven fan sectors around `fanV`
+  have hsum : 2 / 15 * orient fanV (0, 0) x + 1 / 5 * orient fanV (1 / 2, 0) x
+      + 2 / 5 * orient fanV (1 / 2, 1 / 2) x + 4 / 15 * orient fanV (0, 1 / 2) x = 0 := by
+    simp only [orient, fanV]; ring
+  rcases fan7 (s1 := orient fanV (2 * a, 0) x) (s4 := orient fanV (c + R, 1 / 2) x)
+      (s6 := orient fanV (0, 2 * b) x) hsum with
+    ⟨s0, s1⟩ | ⟨s0, s1⟩ | ⟨s0, s1⟩ | ⟨s0, s1⟩ | ⟨s0, s1⟩ | ⟨s0, s1⟩ | ⟨s0, s1⟩
+  · -- sector (0,0) → (2a,0), disk about (a,b)
+    have hD : 0 < orient fanV (0, 0) (2 * a, 0) := by simp only [orient, fanV]; linarith
+    have hw : 0 ≤ orient (0, 0) (2 * a, 0) x := by
+      have := mul_nonneg (by linarith : (0 : ℝ) ≤ 2 * a) hy1
+      simp only [orient]; linarith
+    rcases sector hD hw s0 s1 vA pA0 pA1 with h | h | h
+    · exact Or.inl h
+    · exact Or.inr (Or.inr (Or.inr (Or.inl h)))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))
+  · -- sector (2a,0) → (1/2,0), disk about (1/2,d)
+    have hD : 0 < orient fanV (2 * a, 0) (1 / 2, 0) := by simp only [orient, fanV]; linarith
+    have hw : 0 ≤ orient (2 * a, 0) (1 / 2, 0) x := by
+      have := mul_nonneg (by linarith : (0 : ℝ) ≤ 1 / 2 - 2 * a) hy1
+      simp only [orient]; linarith
+    rcases sector hD hw s0 s1 vB pB1 pB2.le with h | h | h
+    · exact Or.inr (Or.inr (Or.inl h))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))
+    · subst h; exact Or.inr (Or.inr (Or.inl pB2))
+  · -- sector (1/2,0) → (1/2,1/2), disk about (1/2,d)
+    have hD : 0 < orient fanV (1 / 2, 0) (1 / 2, 1 / 2) := by simp only [orient, fanV]; norm_num
+    have hw : 0 ≤ orient (1 / 2, 0) (1 / 2, 1 / 2) x := by simp only [orient]; linarith
+    rcases sector hD hw s0 s1 vB pB2.le pB3.le with h | h | h
+    · exact Or.inr (Or.inr (Or.inl h))
+    · subst h; exact Or.inr (Or.inr (Or.inl pB2))
+    · subst h; exact Or.inr (Or.inr (Or.inl pB3))
+  · -- sector (1/2,1/2) → (c+R,1/2), disk about (1/2,d)
+    have hD : 0 < orient fanV (1 / 2, 1 / 2) (c + R, 1 / 2) := by
+      simp only [orient, fanV]; linarith
+    have hw : 0 ≤ orient (1 / 2, 1 / 2) (c + R, 1 / 2) x := by
+      have := mul_nonneg (by linarith : (0 : ℝ) ≤ 1 / 2 - c - R) (by linarith : (0 : ℝ) ≤ 1 / 2 - x.2)
+      simp only [orient]; linarith
+    rcases sector hD hw s0 s1 vB pB3.le pB4 with h | h | h
+    · exact Or.inr (Or.inr (Or.inl h))
+    · subst h; exact Or.inr (Or.inr (Or.inl pB3))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h)))))
+  · -- sector (c+R,1/2) → (0,1/2), disk about (c,1/2)
+    have hD : 0 < orient fanV (c + R, 1 / 2) (0, 1 / 2) := by
+      simp only [orient, fanV]; linarith
+    have hw : 0 ≤ orient (c + R, 1 / 2) (0, 1 / 2) x := by
+      have := mul_nonneg (by linarith : (0 : ℝ) ≤ c + R) (by linarith : (0 : ℝ) ≤ 1 / 2 - x.2)
+      simp only [orient]; linarith
+    rcases sector hD hw s0 s1 vL pL4 pL5.le with h | h | h
+    · exact Or.inr (Or.inl h)
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h)))))
+    · subst h; exact Or.inr (Or.inl pL5)
+  · -- sector (0,1/2) → (0,2b), disk about (c,1/2)
+    have hD : 0 < orient fanV (0, 1 / 2) (0, 2 * b) := by simp only [orient, fanV]; linarith
+    have hw : 0 ≤ orient (0, 1 / 2) (0, 2 * b) x := by
+      have := mul_nonneg (by linarith : (0 : ℝ) ≤ 1 / 2 - 2 * b) hx1
+      simp only [orient]; linarith
+    rcases sector hD hw s0 s1 vL pL5.le pL6 with h | h | h
+    · exact Or.inr (Or.inl h)
+    · subst h; exact Or.inr (Or.inl pL5)
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))
+  · -- sector (0,2b) → (0,0), disk about (a,b)
+    have hD : 0 < orient fanV (0, 2 * b) (0, 0) := by simp only [orient, fanV]; linarith
+    have hw : 0 ≤ orient (0, 2 * b) (0, 0) x := by
+      have := mul_nonneg (by linarith : (0 : ℝ) ≤ 2 * b) hx1
+      simp only [orient]; linarith
+    rcases sector hD hw s0 s1 vA pA6 pA0 with h | h | h
+    · exact Or.inl h
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inl h)))
+
+/-- Folding a point of `Q` into the quarter `[0,1/2]²` by the two reflections; the
+reflections permute the eight centers of every symmetric configuration. -/
+lemma fold {x : Pt} (hx : x ∈ Q) : ∃ y : Pt, (0 ≤ y.1 ∧ y.1 ≤ 1 / 2 ∧ 0 ≤ y.2 ∧ y.2 ≤ 1 / 2) ∧
+    ∃ iA iL iB : Fin 8, ∀ a b c d : ℝ, sqd x (msC a b c d iA) = sqd y (a, b) ∧
+      sqd x (msC a b c d iL) = sqd y (c, 1 / 2) ∧ sqd x (msC a b c d iB) = sqd y (1 / 2, d) := by
+  obtain ⟨h1, h2, h3, h4⟩ := hx
+  rcases le_total x.1 (1 / 2) with hx1 | hx1 <;> rcases le_total x.2 (1 / 2) with hx2 | hx2
+  · refine ⟨x, ⟨h1, hx1, h3, hx2⟩, 0, 4, 6, fun a b c d => ⟨?_, ?_, ?_⟩⟩ <;> simp [msC]
+  · refine ⟨(x.1, 1 - x.2), ⟨h1, hx1, by linarith, by linarith⟩, 2, 4, 7,
+      fun a b c d => ⟨?_, ?_, ?_⟩⟩ <;> simp [msC, sqd] <;> ring
+  · refine ⟨(1 - x.1, x.2), ⟨by linarith, by linarith, h3, hx2⟩, 1, 5, 6,
+      fun a b c d => ⟨?_, ?_, ?_⟩⟩ <;> simp [msC, sqd] <;> ring
+  · refine ⟨(1 - x.1, 1 - x.2), ⟨by linarith, by linarith, by linarith, by linarith⟩, 3, 5, 7,
+      fun a b c d => ⟨?_, ?_, ?_⟩⟩ <;> simp [msC, sqd] <;> ring
+
+lemma MSFam.R_pos {a b c d R : ℝ} (h : MSFam a b c d R) : 0 < R := by
+  obtain ⟨-, -, -, -, -, -, -, -, hR1, -⟩ := h
+  linarith
+
+/-- The centers of every family member lie in `Q`. -/
+lemma msC_mem {a b c d R : ℝ} (h : MSFam a b c d R) (i : Fin 8) : msC a b c d i ∈ Q := by
+  obtain ⟨ha1, ha2, hb1, hb2, hc1, hc2, hd1, hd2, -⟩ := h
+  fin_cases i <;> refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [msC] <;> linarith
+
+/-- **Upper bound.**  Every member of the family covers the unit square at radius `R`. -/
+theorem ms_cover {a b c d R : ℝ} (h : MSFam a b c d R) : Cover Q (msC a b c d) R := by
+  refine ⟨h.R_pos.le, fun x hx => ?_⟩
+  obtain ⟨y, ⟨hy1, hy2, hy3, hy4⟩, iA, iL, iB, hmap⟩ := fold hx
+  obtain ⟨eA, eL, eB⟩ := hmap a b c d
+  have I := h
+  obtain ⟨-, -, -, -, -, -, -, -, -, -, I1, I2, I3, I4⟩ := I
+  rcases quarter h hy1 hy2 hy3 hy4 with hA | hL | hB | rfl | rfl | rfl | rfl
+  · exact ⟨iA, by rw [eA]; exact hA.le⟩
+  · exact ⟨iL, by rw [eL]; exact hL.le⟩
+  · exact ⟨iB, by rw [eB]; exact hB.le⟩
+  · exact ⟨iA, by rw [eA]; simp only [sqd]; linarith⟩
+  · exact ⟨iA, by rw [eA]; simp only [sqd]; linarith⟩
+  · exact ⟨iB, by rw [eB]; simp only [sqd]; linarith⟩
+  · exact ⟨iB, by rw [eB]; simp only [sqd]; linarith⟩
+
+/-- Elementary step for moving a disk by `ε` towards/away from a strictly covered point. -/
+lemma small_step {S R ε t : ℝ} (hε : 0 < ε) (e1 : ε < 1) (e2 : ε < (R ^ 2 - S) / 3)
+    (ht : t ≤ 1) : S + 2 * ε * t + ε ^ 2 < R ^ 2 := by
+  have k1 : ε * t ≤ ε * 1 := mul_le_mul_of_nonneg_left ht hε.le
+  have k2 : ε * ε ≤ ε * 1 := mul_le_mul_of_nonneg_left e1.le hε.le
+  nlinarith
+
+/-- **Pointwise strict improvement.**  The symmetric perturbation
+`(a,b,c,d) ↦ (a-ε, b, c+ε, d-ε)` eventually covers each fixed point of `Q` strictly. -/
+theorem ms_pointwise {a b c d R : ℝ} (h : MSFam a b c d R) (x : Pt) (hx : x ∈ Q) :
+    ∃ ε0 > 0, ∀ ε : ℝ, 0 < ε → ε < ε0 →
+      ∃ i, sqd x (msC (a - ε) b (c + ε) (d - ε) i) < R ^ 2 := by
+  obtain ⟨y, ⟨hy1, hy2, hy3, hy4⟩, iA, iL, iB, hmap⟩ := fold hx
+  have hR := h.R_pos
+  have I := h
+  obtain ⟨ha1, ha2, hb1, hb2, hc1, hc2, hd1, hd2, hR1, hR2, I1, I2, I3, I4⟩ := I
+  rcases quarter h hy1 hy2 hy3 hy4 with hA | hL | hB | rfl | rfl | rfl | rfl
+  · refine ⟨min 1 ((R ^ 2 - sqd y (a, b)) / 3), lt_min one_pos (by linarith),
+      fun ε hε hlt => ⟨iA, ?_⟩⟩
+    rw [(hmap (a - ε) b (c + ε) (d - ε)).1]
+    have : sqd y (a - ε, b) = sqd y (a, b) + 2 * ε * (y.1 - a) + ε ^ 2 := by
+      simp only [sqd]; ring
+    rw [this]
+    exact small_step hε (lt_of_lt_of_le hlt (min_le_left _ _))
+      (lt_of_lt_of_le hlt (min_le_right _ _)) (by linarith)
+  · refine ⟨min 1 ((R ^ 2 - sqd y (c, 1 / 2)) / 3), lt_min one_pos (by linarith),
+      fun ε hε hlt => ⟨iL, ?_⟩⟩
+    rw [(hmap (a - ε) b (c + ε) (d - ε)).2.1]
+    have : sqd y (c + ε, 1 / 2) = sqd y (c, 1 / 2) + 2 * ε * (c - y.1) + ε ^ 2 := by
+      simp only [sqd]; ring
+    rw [this]
+    exact small_step hε (lt_of_lt_of_le hlt (min_le_left _ _))
+      (lt_of_lt_of_le hlt (min_le_right _ _)) (by linarith)
+  · refine ⟨min 1 ((R ^ 2 - sqd y (1 / 2, d)) / 3), lt_min one_pos (by linarith),
+      fun ε hε hlt => ⟨iB, ?_⟩⟩
+    rw [(hmap (a - ε) b (c + ε) (d - ε)).2.2]
+    have : sqd y (1 / 2, d - ε) = sqd y (1 / 2, d) + 2 * ε * (y.2 - d) + ε ^ 2 := by
+      simp only [sqd]; ring
+    rw [this]
+    exact small_step hε (lt_of_lt_of_le hlt (min_le_left _ _))
+      (lt_of_lt_of_le hlt (min_le_right _ _)) (by linarith)
+  · -- corner `(0,0)`: the disk about `(a,b)` moves towards it
+    refine ⟨2 * a, by linarith, fun ε hε hlt => ⟨iA, ?_⟩⟩
+    rw [(hmap (a - ε) b (c + ε) (d - ε)).1]
+    have := mul_pos hε (sub_pos.2 hlt)
+    simp only [sqd]; linarith
+  · -- left-edge point `(0,2b)`: the disk about `(a,b)` moves towards it
+    refine ⟨2 * a, by linarith, fun ε hε hlt => ⟨iA, ?_⟩⟩
+    rw [(hmap (a - ε) b (c + ε) (d - ε)).1]
+    have := mul_pos hε (sub_pos.2 hlt)
+    simp only [sqd]; linarith
+  · -- bottom-edge point `(2a,0)`: the disk about `(1/2,d)` moves towards it
+    refine ⟨2 * d, by linarith, fun ε hε hlt => ⟨iB, ?_⟩⟩
+    rw [(hmap (a - ε) b (c + ε) (d - ε)).2.2]
+    have := mul_pos hε (sub_pos.2 hlt)
+    simp only [sqd]; linarith
+  · -- axis point `(c+R,1/2)`: the disk about `(c,1/2)` moves towards it
+    refine ⟨2 * R, by linarith, fun ε hε hlt => ⟨iL, ?_⟩⟩
+    rw [(hmap (a - ε) b (c + ε) (d - ε)).2.1]
+    have := mul_pos hε (sub_pos.2 hlt)
+    simp only [sqd]; linarith
+
+/-- Generic slack lemma: if a family of center tuples eventually covers each point of `Q`
+strictly, then every finite `V ⊆ Q` has p-center radius `< R`. -/
+theorem rho_lt_of_pointwise {p : ℕ} (V : Finset Pt) (hV : ∀ v ∈ V, v ∈ Q) {R : ℝ} (hR : 0 < R)
+    (G : ℝ → Fin p → Pt)
+    (h : ∀ x ∈ Q, ∃ ε0 > 0, ∀ ε : ℝ, 0 < ε → ε < ε0 → ∃ i, sqd x (G ε i) < R ^ 2) :
+    rho p (V : Set Pt) < R := by
+  classical
+  have step1 : ∀ s : Finset Pt, (∀ v ∈ s, v ∈ Q) → ∃ ε1 > 0, ∀ ε : ℝ, 0 < ε → ε < ε1 →
+      ∀ v ∈ s, ∃ i, sqd v (G ε i) < R ^ 2 := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty => intro _; exact ⟨1, one_pos, fun ε _ _ v hv => absurd hv (Finset.notMem_empty v)⟩
+    | insert x s hxs ih =>
+      intro hs
+      obtain ⟨ε1, hε1, h1⟩ := ih (fun v hv => hs v (Finset.mem_insert_of_mem hv))
+      obtain ⟨ε0, hε0, h0⟩ := h x (hs x (Finset.mem_insert_self x s))
+      refine ⟨min ε0 ε1, lt_min hε0 hε1, fun ε hε hlt v hv => ?_⟩
+      rcases Finset.mem_insert.mp hv with rfl | hv
+      · exact h0 ε hε (lt_of_lt_of_le hlt (min_le_left _ _))
+      · exact h1 ε hε (lt_of_lt_of_le hlt (min_le_right _ _)) v hv
+  obtain ⟨ε1, hε1, hall⟩ := step1 V hV
+  have hε : ∀ v ∈ V, ∃ i, sqd v (G (ε1 / 2) i) < R ^ 2 :=
+    hall (ε1 / 2) (by linarith) (by linarith)
+  have step2 : ∀ s : Finset Pt, (∀ v ∈ s, ∃ i, sqd v (G (ε1 / 2) i) < R ^ 2) →
+      ∃ m, 0 ≤ m ∧ m < R ^ 2 ∧ ∀ v ∈ s, ∃ i, sqd v (G (ε1 / 2) i) ≤ m := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty =>
+      intro _
+      exact ⟨0, le_rfl, by positivity, fun v hv => absurd hv (Finset.notMem_empty v)⟩
+    | insert x s hxs ih =>
+      intro hs
+      obtain ⟨m, hm0, hmR, hm⟩ := ih (fun v hv => hs v (Finset.mem_insert_of_mem hv))
+      obtain ⟨i, hi⟩ := hs x (Finset.mem_insert_self x s)
+      refine ⟨max m (sqd x (G (ε1 / 2) i)), le_max_of_le_left hm0, max_lt hmR hi,
+        fun v hv => ?_⟩
+      rcases Finset.mem_insert.mp hv with rfl | hv
+      · exact ⟨i, le_max_right _ _⟩
+      · obtain ⟨j, hj⟩ := hm v hv
+        exact ⟨j, hj.trans (le_max_left _ _)⟩
+  obtain ⟨m, hm0, hmR, hm⟩ := step2 V hε
+  have hr : Real.sqrt m < R := (Real.sqrt_lt' hR).mpr hmR
+  have hfeas : Real.sqrt m ∈ Feas p (V : Set Pt) := by
+    rw [feas_eq_feasR2 (fun v hv => hV v (Finset.mem_coe.mp hv))]
+    refine ⟨G (ε1 / 2), Real.sqrt_nonneg _, fun v hv => ?_⟩
+    obtain ⟨i, hi⟩ := hm v (Finset.mem_coe.mp hv)
+    exact ⟨i, by rw [Real.sq_sqrt hm0]; exact hi⟩
+  exact lt_of_le_of_lt (csInf_le (feas_bddBelow p _) hfeas) hr
+
+/-- **No finite certificate.**  For every member of the family and every finite `V ⊆ Q`,
+`rho_8(V) < R`. -/
+theorem ms_finite {a b c d R : ℝ} (h : MSFam a b c d R) (V : Finset Pt)
+    (hV : ∀ v ∈ V, v ∈ Q) : rho 8 (V : Set Pt) < R :=
+  rho_lt_of_pointwise V hV h.R_pos (fun ε => msC (a - ε) b (c + ε) (d - ε)) (ms_pointwise h)
+
+/-- A rational member of the family at radius `R_hi = 0.260300105886524943670508646552`. -/
+theorem ms_witness :
+    MSFam (104301726073515497134030433102145614571321329/500000000000000000000000000000000000000000000)
+      (155694395778645313765166016268711023205879543/1000000000000000000000000000000000000000000000)
+      (179393303036420326585049225294941200436022537/1000000000000000000000000000000000000000000000)
+      (24678218823076248595573624228358774155270037/100000000000000000000000000000000000000000000)
+      (260300105886524943670508646552 / 1000000000000000000000000000000) := by
+  unfold MSFam; norm_num
+
+/-- **Lagrangian lower bound.**  No member of the family has radius `≤ R_lo = 0.260300105886524943670508646551`. -/
+theorem ms_lower {a b c d R : ℝ} (h : MSFam a b c d R) : (260300105886524943670508646551 / 1000000000000000000000000000000) < R := by
+  obtain ⟨-, -, -, -, -, -, -, -, hR1, -, I1, I2, I3, I4⟩ := h
+  by_contra hcon
+  push Not at hcon
+  linarith [sq_nonneg (a - 142500723296152378410086548257680477/683117761616489906971634637888066660),
+    sq_nonneg (b - 7205489132201064936962457218208924/46279694886675897298490121408037823),
+    sq_nonneg (c + 84671222465970762902478067753488641/226270242155374820828708299411390946 * (2 * R - 1)),
+    sq_nonneg (d - 205730561847511473847550093128824006/833652393320768252293396488393977339),
+    mul_nonneg (sub_nonneg.2 hR1) (sub_nonneg.2 hcon)]
+
+/-- Radii realised by the family. -/
+def msRadii : Set ℝ := {R | ∃ a b c d, MSFam a b c d R}
+
+/-- **The Melissen–Schuur radius**: least radius of the family. -/
+noncomputable def R_MS : ℝ := sInf msRadii
+
+lemma msRadii_compact : IsCompact msRadii := by
+  let K : Set (ℝ × ℝ × ℝ × ℝ × ℝ) := {z | MSFam z.1 z.2.1 z.2.2.1 z.2.2.2.1 z.2.2.2.2}
+  have hbox : IsCompact (Set.Icc (1 / 5 : ℝ) (11 / 50) ×ˢ (Set.Icc (3 / 20 : ℝ) (4 / 25) ×ˢ
+      (Set.Icc (17 / 100 : ℝ) (19 / 100) ×ˢ (Set.Icc (49 / 200 : ℝ) (1 / 4) ×ˢ
+        Set.Icc (13 / 50 : ℝ) (261 / 1000))))) :=
+    isCompact_Icc.prod (isCompact_Icc.prod (isCompact_Icc.prod (isCompact_Icc.prod isCompact_Icc)))
+  have hcl : IsClosed K := by
+    simp only [K, MSFam, Set.ofPred_and]
+    repeat' apply IsClosed.inter
+    all_goals exact isClosed_le (by fun_prop) (by fun_prop)
+  have hsub : K ⊆ Set.Icc (1 / 5 : ℝ) (11 / 50) ×ˢ (Set.Icc (3 / 20 : ℝ) (4 / 25) ×ˢ
+      (Set.Icc (17 / 100 : ℝ) (19 / 100) ×ˢ (Set.Icc (49 / 200 : ℝ) (1 / 4) ×ˢ
+        Set.Icc (13 / 50 : ℝ) (261 / 1000)))) := by
+    rintro ⟨a, b, c, d, R⟩ ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, -⟩
+    exact ⟨⟨h1, h2⟩, ⟨h3, h4⟩, ⟨h5, h6⟩, ⟨h7, h8⟩, ⟨h9, h10⟩⟩
+  have hK : IsCompact K := hbox.of_isClosed_subset hcl hsub
+  have himg : msRadii = (fun z : ℝ × ℝ × ℝ × ℝ × ℝ => z.2.2.2.2) '' K := by
+    ext R
+    constructor
+    · rintro ⟨a, b, c, d, h⟩
+      exact ⟨(a, b, c, d, R), h, rfl⟩
+    · rintro ⟨⟨a, b, c, d, R'⟩, h, rfl⟩
+      exact ⟨a, b, c, d, h⟩
+  rw [himg]
+  exact hK.image (by fun_prop)
+
+/-- The least radius is attained by a member of the family. -/
+theorem R_MS_spec : ∃ a b c d, MSFam a b c d R_MS :=
+  msRadii_compact.sInf_mem ⟨_, _, _, _, _, ms_witness⟩
+
+theorem R_MS_le_hi : R_MS ≤ (260300105886524943670508646552 / 1000000000000000000000000000000) :=
+  csInf_le msRadii_compact.bddBelow ⟨_, _, _, _, ms_witness⟩
+
+theorem lo_lt_R_MS : (260300105886524943670508646551 / 1000000000000000000000000000000) < R_MS := by
+  obtain ⟨a, b, c, d, h⟩ := R_MS_spec
+  exact ms_lower h
+
+theorem R_MS_least {a b c d R : ℝ} (h : MSFam a b c d R) : R_MS ≤ R :=
+  csInf_le msRadii_compact.bddBelow ⟨a, b, c, d, h⟩
+
+/-- **Main theorem (p = 8).**
+`R_lo < R_MS ≤ R_hi` (an interval of width `10⁻³⁰`), the family's optimal configuration covers the
+square at radius `R_MS`, and **no finite subset of the square attains `R_MS`**. -/
+theorem main :
+    (260300105886524943670508646551 / 1000000000000000000000000000000) < R_MS ∧ R_MS ≤ (260300105886524943670508646552 / 1000000000000000000000000000000) ∧
+      rho 8 Q ≤ R_MS ∧
+      ∀ V : Finset Pt, (∀ v ∈ V, v ∈ Q) → rho 8 (V : Set Pt) < R_MS := by
+  obtain ⟨a, b, c, d, h⟩ := R_MS_spec
+  exact ⟨lo_lt_R_MS, R_MS_le_hi, rho_le_of_cover (msC_mem h) (ms_cover h),
+    fun V hV => ms_finite h V hV⟩
+
+/-- Finite attainment forces the area optimum strictly below the Melissen–Schuur radius. -/
+theorem att_lt : P8_ATT → rho 8 Q < R_MS := by
+  rintro ⟨V, hV, heq⟩
+  rw [← heq]
+  exact main.2.2.2 V hV
+
+/-- If the Melissen–Schuur radius is the area optimum, then finite attainment fails. -/
+theorem nonatt_of_eq : rho 8 Q = R_MS → P8_NONATT := by
+  intro h V hV
+  rw [h]
+  exact main.2.2.2 V hV
+
+/-- More generally: if any member of the family is area-optimal, finite attainment fails. -/
+theorem nonatt_of_fam (h : ∃ a b c d, MSFam a b c d (rho 8 Q)) : P8_NONATT := by
+  obtain ⟨a, b, c, d, h⟩ := h
+  intro V hV
+  exact ms_finite h V hV
+
+/-- Packaged headline statement. -/
+theorem headline :
+    ((260300105886524943670508646551 / 1000000000000000000000000000000) < R_MS ∧ R_MS ≤ (260300105886524943670508646552 / 1000000000000000000000000000000)) ∧
+      rho 8 Q ≤ R_MS ∧
+      (∀ V : Finset Pt, (∀ v ∈ V, v ∈ Q) → rho 8 (V : Set Pt) < R_MS) ∧
+      (P8_ATT → rho 8 Q < R_MS) ∧ (rho 8 Q = R_MS → P8_NONATT) :=
+  ⟨⟨main.1, main.2.1⟩, main.2.2.1, main.2.2.2, att_lt, nonatt_of_eq⟩
+
+/-! ## Fidelity link with the published radius polynomial -/
+
+/-- The Melissen–Schuur (1996) degree-28 radius polynomial, coefficients as in the handoff
+`reference/p8_radius_polynomial.json` (checked against the paper, pp. 4–5). -/
+noncomputable def P28 (r : ℝ) : ℝ :=
+  16 - 448 * r + 5312 * r ^ 2 - 42400 * r ^ 3 + 275368 * r ^ 4 - 1149520 * r ^ 5
+    + 1983264 * r ^ 6 + 1454904 * r ^ 7 - 9608359 * r ^ 8 + 40979416 * r ^ 9
+    - 156419796 * r ^ 10 - 85939696 * r ^ 11 + 1520647364 * r ^ 12 - 1614074304 * r ^ 13
+    - 2118065856 * r ^ 14 + 4165942016 * r ^ 15 - 20361006976 * r ^ 16 + 48683897856 * r ^ 17
+    + 60092338176 * r ^ 18 - 266335027200 * r ^ 19 + 25000870912 * r ^ 20
+    + 495949447168 * r ^ 21 - 104762015744 * r ^ 22 - 583206961152 * r ^ 23
+    - 187925004288 * r ^ 24 + 974294876160 * r ^ 25 - 69986156544 * r ^ 26
+    - 684913065984 * r ^ 27 + 309841625088 * r ^ 28
+
+/-- The published polynomial has a root in the same width-`10⁻³⁰` interval as `R_MS`. -/
+theorem P28_root : ∃ r : ℝ, (260300105886524943670508646551 / 1000000000000000000000000000000 : ℝ) < r ∧ r < 260300105886524943670508646552 / 1000000000000000000000000000000 ∧ P28 r = 0 := by
+  have hc : ContinuousOn P28 (Set.Icc (260300105886524943670508646551 / 1000000000000000000000000000000 : ℝ) (260300105886524943670508646552 / 1000000000000000000000000000000)) := by
+    unfold P28; fun_prop
+  have h1 : 0 < P28 (260300105886524943670508646551 / 1000000000000000000000000000000) := by unfold P28; norm_num
+  have h2 : P28 (260300105886524943670508646552 / 1000000000000000000000000000000) < 0 := by unfold P28; norm_num
+  obtain ⟨r, ⟨hr1, hr2⟩, hr⟩ := intermediate_value_Icc' (by norm_num) hc ⟨h2.le, h1.le⟩
+  refine ⟨r, lt_of_le_of_ne hr1 ?_, lt_of_le_of_ne hr2 ?_, hr⟩
+  · rintro rfl; linarith
+  · rintro rfl; linarith
+
+/-- **Fidelity.**  `R_MS` is within `10⁻³⁰` of a root of the published degree-28 polynomial. -/
+theorem fidelity : ∃ r : ℝ, P28 r = 0 ∧ |R_MS - r| < 1 / 1000000000000000000000000000000 := by
+  obtain ⟨r, hr1, hr2, hr⟩ := P28_root
+  have h1 := lo_lt_R_MS
+  have h2 := R_MS_le_hi
+  refine ⟨r, hr, abs_sub_lt_iff.mpr ⟨by linarith, by linarith⟩⟩
+
+end P8F

@@ -1,0 +1,24 @@
+root half-width 0.003 accept half-width 0.0025 split look
+{'leaf': 95, 'acc': 0, 'nodes': 200} depth 25 open 11 resolved 5.022e-01 t 17
+{'leaf': 146, 'acc': 0, 'nodes': 300} depth 26 open 9 resolved 5.035e-01 t 25
+{'leaf': 245, 'acc': 0, 'nodes': 500} depth 26 open 11 resolved 5.074e-01 t 42
+{'leaf': 295, 'acc': 0, 'nodes': 600} depth 26 open 11 resolved 5.077e-01 t 51
+{'leaf': 447, 'acc': 0, 'nodes': 900} depth 26 open 7 resolved 5.248e-01 t 76
+{'leaf': 496, 'acc': 0, 'nodes': 1000} depth 26 open 9 resolved 5.280e-01 t 85
+{'leaf': 548, 'acc': 0, 'nodes': 1100} depth 26 open 5 resolved 5.326e-01 t 93
+{'leaf': 748, 'acc': 0, 'nodes': 1500} depth 26 open 5 resolved 5.385e-01 t 127
+{'leaf': 946, 'acc': 0, 'nodes': 1900} depth 26 open 9 resolved 5.844e-01 t 162
+{'leaf': 1046, 'acc': 0, 'nodes': 2100} depth 26 open 9 resolved 5.923e-01 t 179
+{'leaf': 1146, 'acc': 0, 'nodes': 2300} depth 26 open 9 resolved 5.948e-01 t 196
+{'leaf': 1196, 'acc': 0, 'nodes': 2400} depth 27 open 9 resolved 5.951e-01 t 204
+{'leaf': 1246, 'acc': 0, 'nodes': 2500} depth 27 open 9 resolved 5.962e-01 t 213
+{'leaf': 1297, 'acc': 0, 'nodes': 2600} depth 27 open 7 resolved 5.980e-01 t 221
+{'leaf': 1345, 'acc': 0, 'nodes': 2700} depth 27 open 11 resolved 7.515e-01 t 228
+{'leaf': 1444, 'acc': 1, 'nodes': 2900} depth 36 open 11 resolved 9.074e-01 t 244
+{'leaf': 1594, 'acc': 1, 'nodes': 3200} depth 36 open 11 resolved 9.122e-01 t 270
+{'leaf': 1644, 'acc': 1, 'nodes': 3300} depth 36 open 11 resolved 9.141e-01 t 278
+{'leaf': 1743, 'acc': 1, 'nodes': 3500} depth 36 open 13 resolved 9.234e-01 t 296
+{'leaf': 1794, 'acc': 1, 'nodes': 3600} depth 36 open 11 resolved 9.255e-01 t 304
+{'leaf': 1843, 'acc': 1, 'nodes': 3700} depth 36 open 13 resolved 9.276e-01 t 313
+{'leaf': 1895, 'acc': 1, 'nodes': 3800} depth 36 open 9 resolved 9.280e-01 t 322
+{'leaf': 1974, 'acc': 1, 'nodes': 3949, 'maxd': 36, 'sec': 333.7, 'resolved': np.float64(1.000000000000006)}

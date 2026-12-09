@@ -1,0 +1,700 @@
+
+/-! # S04: robust (unsymmetric) non-rigidity near the Melissen–Schuur configuration
+
+Generic part (ported from the audited p = 6 development `P6Robust.lean`, adapted to eight
+facilities, fourteen contact types and the `PC` definitions): exact rational interval
+primitives, a quadtree certificate checker with a soundness theorem, the local-maximum
+escape lemma and the second-order improvement lemma.
+
+Instance: rational boxes of half-width `1/400` around the eight Melissen–Schuur centers.
+EVERY configuration `F` in these boxes (no symmetry, optimality or contact-structure
+assumption) that covers `Q` at some radius `R ≤ 0.2604` satisfies `ρ₈(V) < R` for every
+finite `V ⊆ Q`.  Consequently, if some optimal covering of `Q` lies, up to a symmetry of the
+square and a relabeling, in these boxes, then P8-NONATT holds.
+
+The quadtree was produced by an untrusted generator (`discovery/robustgen.py`) and is
+checked here by kernel evaluation (`decide +kernel`). -/
+
+namespace P8R
+
+open PC P8F Filter Topology
+
+/-- A closed axis-parallel rectangle with rational corners. -/
+structure Rect where
+  x0 : ℚ
+  x1 : ℚ
+  y0 : ℚ
+  y1 : ℚ
+
+def inRect (r : Rect) (x : Pt) : Prop :=
+  (r.x0 : ℝ) ≤ x.1 ∧ x.1 ≤ (r.x1 : ℝ) ∧ (r.y0 : ℝ) ≤ x.2 ∧ x.2 ≤ (r.y1 : ℝ)
+
+/-- Upper bound for |x - f| when x ∈ [a0,a1], f ∈ [b0,b1]. -/
+def maxAbs (a0 a1 b0 b1 : ℚ) : ℚ := max (a1 - b0) (b1 - a0)
+
+/-- Lower bound for |x - f| when x ∈ [a0,a1], f ∈ [b0,b1]. -/
+def minGap (a0 a1 b0 b1 : ℚ) : ℚ := max 0 (max (a0 - b1) (b0 - a1))
+
+/-- Lower bound for w*(x - f) when x ∈ [a0,a1], f ∈ [b0,b1]. -/
+def minLin (w a0 a1 b0 b1 : ℚ) : ℚ := min (w * (a0 - b1)) (w * (a1 - b0))
+
+def maxSq (r b : Rect) : ℚ :=
+  maxAbs r.x0 r.x1 b.x0 b.x1 ^ 2 + maxAbs r.y0 r.y1 b.y0 b.y1 ^ 2
+
+def minSq (r b : Rect) : ℚ :=
+  minGap r.x0 r.x1 b.x0 b.x1 ^ 2 + minGap r.y0 r.y1 b.y0 b.y1 ^ 2
+
+def minDot (w : ℚ × ℚ) (r b : Rect) : ℚ :=
+  minLin w.1 r.x0 r.x1 b.x0 b.x1 + minLin w.2 r.y0 r.y1 b.y0 b.y1
+
+theorem maxAbs_sound (a0 a1 b0 b1 : ℚ) (x f : ℝ)
+    (hx0 : (a0 : ℝ) ≤ x) (hx1 : x ≤ (a1 : ℝ))
+    (hf0 : (b0 : ℝ) ≤ f) (hf1 : f ≤ (b1 : ℝ)) :
+    (x - f) ^ 2 ≤ ((maxAbs a0 a1 b0 b1 : ℚ) : ℝ) ^ 2 := by
+  unfold maxAbs
+  push_cast
+  set m := max ((a1 : ℝ) - b0) ((b1 : ℝ) - a0) with hm
+  have h1 : x - f ≤ m := le_trans (by linarith) (le_max_left _ _)
+  have h2 : f - x ≤ m := le_trans (by linarith) (le_max_right _ _)
+  nlinarith [mul_nonneg (sub_nonneg.mpr h1) (show 0 ≤ m + (x - f) by linarith)]
+
+theorem minGap_sound (a0 a1 b0 b1 : ℚ) (x f : ℝ)
+    (hx0 : (a0 : ℝ) ≤ x) (hx1 : x ≤ (a1 : ℝ))
+    (hf0 : (b0 : ℝ) ≤ f) (hf1 : f ≤ (b1 : ℝ)) :
+    ((minGap a0 a1 b0 b1 : ℚ) : ℝ) ^ 2 ≤ (x - f) ^ 2 := by
+  unfold minGap
+  push_cast
+  set g := max (0 : ℝ) (max ((a0 : ℝ) - b1) ((b0 : ℝ) - a1)) with hg
+  have hg0 : 0 ≤ g := le_max_left _ _
+  have hgle : g ≤ |x - f| := by
+    apply max_le (abs_nonneg _)
+    apply max_le
+    · exact le_trans (by linarith) (le_abs_self _)
+    · exact le_trans (show (b0 : ℝ) - a1 ≤ -(x - f) by linarith) (neg_le_abs _)
+  have h := pow_le_pow_left₀ hg0 hgle 2
+  rwa [sq_abs] at h
+
+theorem minLin_sound (w a0 a1 b0 b1 : ℚ) (x f : ℝ)
+    (hx0 : (a0 : ℝ) ≤ x) (hx1 : x ≤ (a1 : ℝ))
+    (hf0 : (b0 : ℝ) ≤ f) (hf1 : f ≤ (b1 : ℝ)) :
+    ((minLin w a0 a1 b0 b1 : ℚ) : ℝ) ≤ (w : ℝ) * (x - f) := by
+  unfold minLin
+  push_cast
+  rcases le_total 0 (w : ℝ) with hw | hw
+  · exact le_trans (min_le_left _ _)
+      (mul_le_mul_of_nonneg_left (by linarith) hw)
+  · exact le_trans (min_le_right _ _)
+      (mul_le_mul_of_nonpos_left (by linarith) hw)
+
+theorem maxSq_sound (r b : Rect) (x f : Pt)
+    (hx : inRect r x) (hf : inRect b f) :
+    sqd x f ≤ ((maxSq r b : ℚ) : ℝ) := by
+  obtain ⟨hx0, hx1, hy0, hy1⟩ := hx
+  obtain ⟨hf0, hf1, hg0, hg1⟩ := hf
+  have h1 := maxAbs_sound r.x0 r.x1 b.x0 b.x1 x.1 f.1 hx0 hx1 hf0 hf1
+  have h2 := maxAbs_sound r.y0 r.y1 b.y0 b.y1 x.2 f.2 hy0 hy1 hg0 hg1
+  unfold sqd maxSq
+  push_cast
+  linarith
+
+theorem minSq_sound (r b : Rect) (x f : Pt)
+    (hx : inRect r x) (hf : inRect b f) :
+    ((minSq r b : ℚ) : ℝ) ≤ sqd x f := by
+  obtain ⟨hx0, hx1, hy0, hy1⟩ := hx
+  obtain ⟨hf0, hf1, hg0, hg1⟩ := hf
+  have h1 := minGap_sound r.x0 r.x1 b.x0 b.x1 x.1 f.1 hx0 hx1 hf0 hf1
+  have h2 := minGap_sound r.y0 r.y1 b.y0 b.y1 x.2 f.2 hy0 hy1 hg0 hg1
+  unfold sqd minSq
+  push_cast
+  linarith
+
+theorem minDot_sound (w : ℚ × ℚ) (r b : Rect) (x f : Pt)
+    (hx : inRect r x) (hf : inRect b f) :
+    ((minDot w r b : ℚ) : ℝ) ≤
+      (w.1 : ℝ) * (x.1 - f.1) + (w.2 : ℝ) * (x.2 - f.2) := by
+  obtain ⟨hx0, hx1, hy0, hy1⟩ := hx
+  obtain ⟨hf0, hf1, hg0, hg1⟩ := hf
+  have h1 := minLin_sound w.1 r.x0 r.x1 b.x0 b.x1 x.1 f.1 hx0 hx1 hf0 hf1
+  have h2 := minLin_sound w.2 r.y0 r.y1 b.y0 b.y1 x.2 f.2 hy0 hy1 hg0 hg1
+  unfold minDot
+  push_cast
+  linarith
+
+/-! ## Quadtree certificates -/
+
+/-- Certificate data: rational boxes for the eight facilities, the owner facility and
+active set for each of fourteen contact types, an escape direction `wv k` for each contact
+type, the improving direction `dv i` for each facility, and three rational thresholds. -/
+structure CertData where
+  box : Fin 8 → Rect
+  owner : Fin 14 → Fin 8
+  act : Fin 14 → List (Fin 8)
+  wv : Fin 14 → ℚ × ℚ
+  dv : Fin 8 → ℚ × ℚ
+  r2lo : ℚ
+  rhi2 : ℚ
+  kappa : ℚ
+
+/-- Per-facility test at a contact leaf. -/
+def jOK (D : CertData) (r : Rect) (k : Fin 14) (j : Fin 8) : Bool :=
+  if j = D.owner k then decide (D.kappa ≤ minDot (D.dv j) r (D.box j))
+  else if j ∈ D.act k then decide (0 < minDot (D.wv k) r (D.box j))
+  else decide (D.rhi2 < minSq r (D.box j))
+
+/-- The escape direction keeps points of the cell inside the square for small positive
+steps. -/
+def inwardOK (w : ℚ × ℚ) (r : Rect) : Bool :=
+  (decide (0 ≤ w.1) || decide (0 < r.x0)) &&
+  (decide (w.1 ≤ 0) || decide (r.x1 < 1)) &&
+  (decide (0 ≤ w.2) || decide (0 < r.y0)) &&
+  (decide (w.2 ≤ 0) || decide (r.y1 < 1))
+
+def contactOK (D : CertData) (r : Rect) (k : Fin 14) : Bool :=
+  inwardOK (D.wv k) r && (List.finRange 8).all (jOK D r k)
+
+def strictOK (D : CertData) (r : Rect) (i : Fin 8) : Bool :=
+  decide (maxSq r (D.box i) < D.r2lo)
+
+inductive QT where
+  | S : Fin 8 → QT
+  | C : Fin 14 → QT
+  | N : QT → QT → QT → QT → QT
+
+def Rect.q00 (r : Rect) : Rect := ⟨r.x0, (r.x0 + r.x1) / 2, r.y0, (r.y0 + r.y1) / 2⟩
+def Rect.q10 (r : Rect) : Rect := ⟨(r.x0 + r.x1) / 2, r.x1, r.y0, (r.y0 + r.y1) / 2⟩
+def Rect.q01 (r : Rect) : Rect := ⟨r.x0, (r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2, r.y1⟩
+def Rect.q11 (r : Rect) : Rect := ⟨(r.x0 + r.x1) / 2, r.x1, (r.y0 + r.y1) / 2, r.y1⟩
+
+def check (D : CertData) : QT → Rect → Bool
+  | .S i, r => strictOK D r i
+  | .C k, r => contactOK D r k
+  | .N a b c d, r =>
+      check D a r.q00 && check D b r.q10 && check D c r.q01 && check D d r.q11
+
+theorem inRect_children (r : Rect) (x : Pt) (hx : inRect r x) :
+    inRect r.q00 x ∨ inRect r.q10 x ∨ inRect r.q01 x ∨ inRect r.q11 x := by
+  obtain ⟨h0, h1, h2, h3⟩ := hx
+  simp only [inRect, Rect.q00, Rect.q10, Rect.q01, Rect.q11]
+  push_cast
+  rcases le_total x.1 (((r.x0 : ℝ) + r.x1) / 2) with hx | hx <;>
+    rcases le_total x.2 (((r.y0 : ℝ) + r.y1) / 2) with hy | hy
+  · exact Or.inl ⟨h0, hx, h2, hy⟩
+  · exact Or.inr (Or.inr (Or.inl ⟨h0, hx, hy, h3⟩))
+  · exact Or.inr (Or.inl ⟨hx, h1, h2, hy⟩)
+  · exact Or.inr (Or.inr (Or.inr ⟨hx, h1, hy, h3⟩))
+
+/-- Soundness of the quadtree: every point of the root rectangle lies in a leaf whose test
+succeeded. -/
+theorem check_sound (D : CertData) (t : QT) :
+    ∀ r : Rect, check D t r = true → ∀ x : Pt, inRect r x →
+      (∃ i r', inRect r' x ∧ strictOK D r' i = true) ∨
+      (∃ k r', inRect r' x ∧ contactOK D r' k = true) := by
+  induction t with
+  | S i =>
+      intro r h x hx
+      exact Or.inl ⟨i, r, hx, h⟩
+  | C k =>
+      intro r h x hx
+      exact Or.inr ⟨k, r, hx, h⟩
+  | N a b c d iha ihb ihc ihd =>
+      intro r h x hx
+      simp only [check, Bool.and_eq_true] at h
+      obtain ⟨⟨⟨ha, hb⟩, hc⟩, hd⟩ := h
+      rcases inRect_children r x hx with h1 | h1 | h1 | h1
+      · exact iha _ ha x h1
+      · exact ihb _ hb x h1
+      · exact ihc _ hc x h1
+      · exact ihd _ hd x h1
+
+def BoxesHold (D : CertData) (F : Fin 8 → Pt) : Prop :=
+  ∀ i : Fin 8, inRect (D.box i) (F i)
+
+theorem strict_leaf_real (D : CertData) (F : Fin 8 → Pt)
+    (hF : BoxesHold D F) (r : Rect) (i : Fin 8)
+    (h : strictOK D r i = true) (x : Pt) (hx : inRect r x) :
+    sqd x (F i) < (D.r2lo : ℝ) := by
+  have h1 := maxSq_sound r (D.box i) x (F i) hx (hF i)
+  have h2 : maxSq r (D.box i) < D.r2lo := by
+    simpa [strictOK] using h
+  have h3 : ((maxSq r (D.box i) : ℚ) : ℝ) < (D.r2lo : ℝ) := by
+    exact_mod_cast h2
+  linarith
+
+/-- Real-valued consequences of a successful contact leaf. -/
+theorem contact_leaf_real (D : CertData) (F : Fin 8 → Pt)
+    (hF : BoxesHold D F) (r : Rect) (k : Fin 14)
+    (h : contactOK D r k = true) (x : Pt) (hx : inRect r x) :
+    inwardOK (D.wv k) r = true ∧
+    ((D.kappa : ℝ) ≤
+      ((D.dv (D.owner k)).1 : ℝ) * (x.1 - (F (D.owner k)).1) +
+      ((D.dv (D.owner k)).2 : ℝ) * (x.2 - (F (D.owner k)).2)) ∧
+    (∀ j : Fin 8, j ≠ D.owner k → j ∈ D.act k →
+      0 < ((D.wv k).1 : ℝ) * (x.1 - (F j).1) +
+          ((D.wv k).2 : ℝ) * (x.2 - (F j).2)) ∧
+    (∀ j : Fin 8, j ≠ D.owner k → j ∉ D.act k →
+      (D.rhi2 : ℝ) < sqd x (F j)) := by
+  simp only [contactOK, Bool.and_eq_true, List.all_eq_true] at h
+  obtain ⟨hin, hall⟩ := h
+  refine ⟨hin, ?_, ?_, ?_⟩
+  · have hj := hall (D.owner k) (List.mem_finRange _)
+    simp [jOK] at hj
+    have hc : ((D.kappa : ℚ) : ℝ) ≤ ((minDot (D.dv (D.owner k)) r
+        (D.box (D.owner k)) : ℚ) : ℝ) := by exact_mod_cast hj
+    exact le_trans hc (minDot_sound _ _ _ x _ hx (hF _))
+  · intro j hjne hjact
+    have hj := hall j (List.mem_finRange _)
+    simp [jOK, hjne, hjact] at hj
+    have hc : ((0 : ℚ) : ℝ) < ((minDot (D.wv k) r (D.box j) : ℚ) : ℝ) := by
+      exact_mod_cast hj
+    have := minDot_sound (D.wv k) r (D.box j) x (F j) hx (hF j)
+    push_cast at hc
+    linarith
+  · intro j hjne hjact
+    have hj := hall j (List.mem_finRange _)
+    simp [jOK, hjne, hjact] at hj
+    have hc : ((D.rhi2 : ℚ) : ℝ) < ((minSq r (D.box j) : ℚ) : ℝ) := by
+      exact_mod_cast hj
+    have := minSq_sound r (D.box j) x (F j) hx (hF j)
+    linarith
+
+/-! ## Escape (local maximum) and improvement lemmas -/
+
+/-- One coordinate stays in [0,1] for small positive steps. -/
+theorem coord_eventually (z w : ℝ) (hz0 : 0 ≤ z) (hz1 : z ≤ 1)
+    (hneg : w < 0 → 0 < z) (hpos : 0 < w → z < 1) :
+    ∀ᶠ s in 𝓝[>] (0 : ℝ), 0 ≤ z + s * w ∧ z + s * w ≤ 1 := by
+  have hs : ∀ᶠ s in 𝓝[>] (0 : ℝ), 0 < s :=
+    eventually_nhdsWithin_of_forall (fun s hs => hs)
+  have hcont : Tendsto (fun s : ℝ => z + s * w) (𝓝[>] 0) (𝓝 z) := by
+    have h0 : Tendsto (fun s : ℝ => z + s * w) (𝓝 0) (𝓝 (z + 0 * w)) :=
+      tendsto_const_nhds.add (tendsto_id.mul tendsto_const_nhds)
+    simpa using h0.mono_left nhdsWithin_le_nhds
+  rcases lt_trichotomy w 0 with hw | hw | hw
+  · have h1 := hcont.eventually_const_lt (hneg hw)
+    filter_upwards [h1, hs] with s hs1 hs2
+    exact ⟨hs1.le, by nlinarith⟩
+  · subst hw
+    filter_upwards with s
+    simp only [mul_zero, add_zero]
+    exact ⟨hz0, hz1⟩
+  · have h1 := hcont.eventually_lt_const (hpos hw)
+    filter_upwards [h1, hs] with s hs1 hs2
+    exact ⟨by nlinarith, hs1.le⟩
+
+/-- A point at which every facility is either strictly farther than `R` or recedes along
+a feasible direction `w` cannot be critical for a covering of `Q` at radius `R`: moving
+along `w` would produce an uncovered point of the square. -/
+theorem escape_contradiction (F : Fin 8 → Pt) (R : ℝ)
+    (hcover : ∀ y ∈ Q, ∃ i : Fin 8, sqd y (F i) ≤ R ^ 2)
+    (x : Pt) (hcrit : ∀ i : Fin 8, R ^ 2 ≤ sqd x (F i)) (w : Pt)
+    (hin : ∀ᶠ s in 𝓝[>] (0 : ℝ), ((x.1 + s * w.1, x.2 + s * w.2) : Pt) ∈ Q)
+    (hj : ∀ j : Fin 8, R ^ 2 < sqd x (F j) ∨
+      0 < w.1 * (x.1 - (F j).1) + w.2 * (x.2 - (F j).2)) : False := by
+  have hs : ∀ᶠ s in 𝓝[>] (0 : ℝ), 0 < s :=
+    eventually_nhdsWithin_of_forall (fun s hs => hs)
+  have hid : ∀ (s : ℝ) (j : Fin 8),
+      sqd (x.1 + s * w.1, x.2 + s * w.2) (F j) =
+        sqd x (F j) + 2 * s * (w.1 * (x.1 - (F j).1) + w.2 * (x.2 - (F j).2)) +
+          s ^ 2 * (w.1 ^ 2 + w.2 ^ 2) := by
+    intro s j
+    unfold sqd
+    ring
+  have hall : ∀ j : Fin 8, ∀ᶠ s in 𝓝[>] (0 : ℝ),
+      R ^ 2 < sqd (x.1 + s * w.1, x.2 + s * w.2) (F j) := by
+    intro j
+    rcases hj j with hfar | hesc
+    · set p := w.1 * (x.1 - (F j).1) + w.2 * (x.2 - (F j).2) with hp
+      have hm : 0 < sqd x (F j) - R ^ 2 := by linarith
+      have ht : Tendsto (fun s : ℝ => 2 * s * |p|) (𝓝[>] 0) (𝓝 0) := by
+        have h0 : Tendsto (fun s : ℝ => 2 * s * |p|) (𝓝 0) (𝓝 (2 * 0 * |p|)) :=
+          (tendsto_const_nhds.mul tendsto_id).mul tendsto_const_nhds
+        simpa using h0.mono_left nhdsWithin_le_nhds
+      have hev := ht.eventually_lt_const hm
+      filter_upwards [hev, hs] with s hs1 hs2
+      rw [hid s j]
+      have hpa : -|p| ≤ p := neg_abs_le p
+      have h2 : 2 * s * (-|p|) ≤ 2 * s * p :=
+        mul_le_mul_of_nonneg_left hpa (by linarith)
+      have h3 : 0 ≤ s ^ 2 * (w.1 ^ 2 + w.2 ^ 2) := by positivity
+      nlinarith
+    · filter_upwards [hs] with s hs1
+      rw [hid s j]
+      have h2 : 0 < 2 * s * (w.1 * (x.1 - (F j).1) + w.2 * (x.2 - (F j).2)) := by
+        positivity
+      have h3 : 0 ≤ s ^ 2 * (w.1 ^ 2 + w.2 ^ 2) := by positivity
+      have h4 := hcrit j
+      linarith
+  have hev := (eventually_all.2 hall).and hin
+  obtain ⟨s, hs1, hs2⟩ := hev.exists
+  obtain ⟨i, hi⟩ := hcover _ hs2
+  have := hs1 i
+  linarith
+
+/-- Second-order expansion along a straight center motion. -/
+theorem move_improves (x f : Pt) (d1 d2 R t κ : ℝ)
+    (hf : sqd x f ≤ R ^ 2)
+    (hκ : κ ≤ d1 * (x.1 - f.1) + d2 * (x.2 - f.2))
+    (ht : 0 < t)
+    (hsmall : t * (d1 ^ 2 + d2 ^ 2) < 2 * κ) :
+    sqd x (f.1 + t * d1, f.2 + t * d2) < R ^ 2 := by
+  have hid : sqd x (f.1 + t * d1, f.2 + t * d2) =
+      sqd x f - 2 * t * (d1 * (x.1 - f.1) + d2 * (x.2 - f.2)) +
+        t * (t * (d1 ^ 2 + d2 ^ 2)) := by
+    unfold sqd
+    ring
+  rw [hid]
+  have h1 : 2 * t * κ ≤ 2 * t * (d1 * (x.1 - f.1) + d2 * (x.2 - f.2)) :=
+    mul_le_mul_of_nonneg_left hκ (by linarith)
+  have h2 : t * (t * (d1 ^ 2 + d2 ^ 2)) < t * (2 * κ) :=
+    mul_lt_mul_of_pos_left hsmall ht
+  nlinarith
+
+/-- A strict covering persists under small straight center motions. -/
+theorem strict_persists (x f : Pt) (d1 d2 R : ℝ) (hf : sqd x f < R ^ 2) :
+    ∃ ε0 > 0, ∀ ε : ℝ, 0 < ε → ε < ε0 → sqd x (f.1 + ε * d1, f.2 + ε * d2) < R ^ 2 := by
+  have hcont : Continuous fun ε : ℝ => sqd x (f.1 + ε * d1, f.2 + ε * d2) := by
+    simp only [sqd]
+    fun_prop
+  have hev : ∀ᶠ ε in 𝓝 (0 : ℝ), sqd x (f.1 + ε * d1, f.2 + ε * d2) < R ^ 2 := by
+    have h0 : sqd x (f.1 + 0 * d1, f.2 + 0 * d2) < R ^ 2 := by simpa using hf
+    exact hcont.continuousAt.eventually_lt continuousAt_const h0
+  obtain ⟨ε0, hε0, hball⟩ := Metric.eventually_nhds_iff.1 hev
+  refine ⟨ε0, hε0, fun ε hε hεlt => hball ?_⟩
+  rw [Real.dist_eq, sub_zero, abs_of_pos hε]
+  exact hεlt
+
+/-! ## The generic robust theorem -/
+
+/-- Boolean side conditions on the certificate data. -/
+def dataOK (D : CertData) : Bool :=
+  decide (0 < D.kappa) && decide (0 < D.r2lo) &&
+  (List.finRange 8).all (fun i =>
+    decide (-2 ≤ (D.dv i).1) && decide ((D.dv i).1 ≤ 2) &&
+    decide (-2 ≤ (D.dv i).2) && decide ((D.dv i).2 ≤ 2))
+
+theorem dataOK_spec (D : CertData) (h : dataOK D = true) :
+    (0 : ℝ) < (D.kappa : ℝ) ∧ (0 : ℝ) < (D.r2lo : ℝ) ∧
+    ∀ i : Fin 8,
+      (-2 : ℝ) ≤ ((D.dv i).1 : ℝ) ∧ ((D.dv i).1 : ℝ) ≤ 2 ∧
+      (-2 : ℝ) ≤ ((D.dv i).2 : ℝ) ∧ ((D.dv i).2 : ℝ) ≤ 2 := by
+  simp only [dataOK, Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq] at h
+  obtain ⟨⟨hk, hr⟩, hall⟩ := h
+  refine ⟨by exact_mod_cast hk, by exact_mod_cast hr, ?_⟩
+  intro i
+  obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := hall i (List.mem_finRange i)
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> [exact_mod_cast h1; exact_mod_cast h2;
+    exact_mod_cast h3; exact_mod_cast h4]
+
+/-- A successful `inwardOK` test keeps cell points of the square inside the square for
+small positive steps along the escape direction. -/
+theorem inward_eventually (w : ℚ × ℚ) (r : Rect) (h : inwardOK w r = true)
+    (x : Pt) (hx : inRect r x) (hQ : x ∈ Q) :
+    ∀ᶠ s in 𝓝[>] (0 : ℝ),
+      ((x.1 + s * (w.1 : ℝ), x.2 + s * (w.2 : ℝ)) : Pt) ∈ Q := by
+  simp only [inwardOK, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at h
+  obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := h
+  obtain ⟨hx0, hx1, hy0, hy1⟩ := hx
+  obtain ⟨q0, q1, q2, q3⟩ := hQ
+  have e1 := coord_eventually x.1 (w.1 : ℝ) q0 q1
+    (fun hw => by
+      rcases h1 with h | h
+      · exact absurd (show (0 : ℝ) ≤ w.1 by exact_mod_cast h) (not_le.mpr hw)
+      · have : (0 : ℝ) < r.x0 := by exact_mod_cast h
+        linarith)
+    (fun hw => by
+      rcases h2 with h | h
+      · exact absurd (show (w.1 : ℝ) ≤ 0 by exact_mod_cast h) (not_le.mpr hw)
+      · have : (r.x1 : ℝ) < 1 := by exact_mod_cast h
+        linarith)
+  have e2 := coord_eventually x.2 (w.2 : ℝ) q2 q3
+    (fun hw => by
+      rcases h3 with h | h
+      · exact absurd (show (0 : ℝ) ≤ w.2 by exact_mod_cast h) (not_le.mpr hw)
+      · have : (0 : ℝ) < r.y0 := by exact_mod_cast h
+        linarith)
+    (fun hw => by
+      rcases h4 with h | h
+      · exact absurd (show (w.2 : ℝ) ≤ 0 by exact_mod_cast h) (not_le.mpr hw)
+      · have : (r.y1 : ℝ) < 1 := by exact_mod_cast h
+        linarith)
+  filter_upwards [e1, e2] with s hs1 hs2
+  exact ⟨hs1.1, hs1.2, hs2.1, hs2.2⟩
+
+/-- The root rectangle of every certificate is the closed unit square. -/
+def unitRect : Rect := ⟨0, 1, 0, 1⟩
+
+theorem mem_Q_inRect (x : Pt) (hx : x ∈ Q) : inRect unitRect x := by
+  obtain ⟨a, b, c, d⟩ := hx
+  simp only [inRect, unitRect]
+  push_cast
+  exact ⟨a, b, c, d⟩
+
+/-- The moved configuration: every facility moves along its improving direction. -/
+def moved (D : CertData) (F : Fin 8 → Pt) (ε : ℝ) : Fin 8 → Pt :=
+  fun i => ((F i).1 + ε * ((D.dv i).1 : ℝ), (F i).2 + ε * ((D.dv i).2 : ℝ))
+
+/-- ROBUST POINTWISE IMPROVEMENT.  If the certificate data pass `dataOK` and the quadtree
+passes `check` on the unit square, then for EVERY configuration `F` in the facility boxes
+covering `Q` at a radius `R` with `r2lo ≤ R² ≤ rhi2`, every point of `Q` is strictly covered
+by the moved configuration `moved D F ε` for all sufficiently small `ε > 0`. -/
+theorem robust_pointwise (D : CertData) (hD : dataOK D = true) (T : QT)
+    (hT : check D T unitRect = true)
+    (F : Fin 8 → Pt) (hF : BoxesHold D F) (R : ℝ)
+    (hlo : (D.r2lo : ℝ) ≤ R ^ 2) (hhi : R ^ 2 ≤ (D.rhi2 : ℝ))
+    (hcover : ∀ y ∈ Q, ∃ i : Fin 8, sqd y (F i) ≤ R ^ 2) :
+    ∀ x ∈ Q, ∃ ε0 > 0, ∀ ε : ℝ, 0 < ε → ε < ε0 → ∃ i, sqd x (moved D F ε i) < R ^ 2 := by
+  obtain ⟨hκ, -, hdb⟩ := dataOK_spec D hD
+  intro x hxQ
+  by_cases hstr : ∃ i : Fin 8, sqd x (F i) < R ^ 2
+  · obtain ⟨i, hi⟩ := hstr
+    obtain ⟨ε0, hε0, h⟩ := strict_persists x (F i) ((D.dv i).1 : ℝ) ((D.dv i).2 : ℝ) R hi
+    exact ⟨ε0, hε0, fun ε hε hεlt => ⟨i, h ε hε hεlt⟩⟩
+  push Not at hstr
+  have hcrit : ∀ i : Fin 8, R ^ 2 ≤ sqd x (F i) := hstr
+  rcases check_sound D T unitRect hT x (mem_Q_inRect x hxQ) with
+    ⟨i, r', hxr, hs⟩ | ⟨k, r', hxr, hc⟩
+  · exfalso
+    have h1 := strict_leaf_real D F hF r' i hs x hxr
+    have h2 := hcrit i
+    linarith
+  · obtain ⟨hin, hown, hesc, hfar⟩ := contact_leaf_real D F hF r' k hc x hxr
+    have hσ : sqd x (F (D.owner k)) ≤ R ^ 2 := by
+      by_contra hnot
+      push Not at hnot
+      apply escape_contradiction F R hcover x hcrit
+        (((D.wv k).1 : ℝ), ((D.wv k).2 : ℝ))
+      · exact inward_eventually (D.wv k) r' hin x hxr hxQ
+      · intro j
+        by_cases hj : j = D.owner k
+        · left
+          rw [hj]
+          exact hnot
+        · by_cases hja : j ∈ D.act k
+          · right
+            exact hesc j hj hja
+          · left
+            have := hfar j hj hja
+            linarith
+    set κ : ℝ := (D.kappa : ℝ) with hκdef
+    obtain ⟨d1, d2, d3, d4⟩ := hdb (D.owner k)
+    have hsq : ((D.dv (D.owner k)).1 : ℝ) ^ 2 + ((D.dv (D.owner k)).2 : ℝ) ^ 2 ≤ 8 := by
+      nlinarith
+    refine ⟨κ / 8, by positivity, fun ε hε hεlt => ⟨D.owner k, ?_⟩⟩
+    have hsmall : ε * (((D.dv (D.owner k)).1 : ℝ) ^ 2 +
+        ((D.dv (D.owner k)).2 : ℝ) ^ 2) < 2 * κ := by
+      have : ε * (((D.dv (D.owner k)).1 : ℝ) ^ 2 +
+          ((D.dv (D.owner k)).2 : ℝ) ^ 2) ≤ ε * 8 :=
+        mul_le_mul_of_nonneg_left hsq hε.le
+      linarith
+    exact move_improves x (F (D.owner k)) _ _ R ε κ hσ hown hε hsmall
+
+/-- ROBUST FINITE NON-ATTAINMENT (generic form). -/
+theorem robust_finite (D : CertData) (hD : dataOK D = true) (T : QT)
+    (hT : check D T unitRect = true)
+    (F : Fin 8 → Pt) (hF : BoxesHold D F) (R : ℝ)
+    (hlo : (D.r2lo : ℝ) ≤ R ^ 2) (hhi : R ^ 2 ≤ (D.rhi2 : ℝ))
+    (hcov : Cover Q F R) :
+    ∀ V : Finset Pt, (∀ v ∈ V, v ∈ Q) → rho 8 (V : Set Pt) < R := by
+  intro V hV
+  obtain ⟨-, hr, -⟩ := dataOK_spec D hD
+  have hR2 : 0 < R ^ 2 := lt_of_lt_of_le hr hlo
+  have hR : 0 < R := by
+    rcases hcov.1.lt_or_eq with h | h
+    · exact h
+    · rw [← h] at hR2
+      norm_num at hR2
+  exact rho_lt_of_pointwise V hV hR (moved D F)
+    (robust_pointwise D hD T hT F hF R hlo hhi hcov.2)
+
+/-- A point that every facility box keeps at squared distance at least `r2lo` forces the
+radius of any covering by a boxed configuration up to `r2lo`. -/
+theorem point_forces_lo (D : CertData) (F : Fin 8 → Pt) (hF : BoxesHold D F)
+    (p : ℚ × ℚ) (hp : (((p.1 : ℝ), (p.2 : ℝ)) : Pt) ∈ Q)
+    (hmin : (List.finRange 8).all
+      (fun i => decide (D.r2lo ≤ minSq ⟨p.1, p.1, p.2, p.2⟩ (D.box i))) = true)
+    (R : ℝ) (hcover : ∀ y ∈ Q, ∃ i : Fin 8, sqd y (F i) ≤ R ^ 2) :
+    (D.r2lo : ℝ) ≤ R ^ 2 := by
+  obtain ⟨i, hi⟩ := hcover _ hp
+  simp only [List.all_eq_true, decide_eq_true_eq] at hmin
+  have h1 := hmin i (List.mem_finRange i)
+  have h2 : ((D.r2lo : ℚ) : ℝ) ≤ ((minSq ⟨p.1, p.1, p.2, p.2⟩ (D.box i) : ℚ) : ℝ) := by
+    exact_mod_cast h1
+  have hpr : inRect ⟨p.1, p.1, p.2, p.2⟩ ((p.1 : ℝ), (p.2 : ℝ)) := by
+    simp only [inRect]
+    exact ⟨le_refl _, le_refl _, le_refl _, le_refl _⟩
+  have h3 := minSq_sound _ (D.box i) _ (F i) hpr (hF i)
+  linarith
+
+/-! ## The Melissen–Schuur instance
+
+Center order as in `P8F.msC`: 0 = (a,b), 1 = (1-a,b), 2 = (a,1-b), 3 = (1-a,1-b),
+4 = (c,1/2), 5 = (1-c,1/2), 6 = (1/2,d), 7 = (1/2,1-d), with a, b, c, d the
+Melissen–Schuur parameters rounded to six decimals (a = 0.208603, b = 0.155694,
+c = 0.179393, d = 0.246782; the 80-digit values are in `discovery/optimum_hp.json`).
+Boxes have half-width 1/400 in each coordinate.
+
+Contact types: corners 0–3; left/right side points (0,2b),(1,2b),(0,1-2b),(1,1-2b) = 4–7;
+bottom/top points (2a,0),(1-2a,0),(2a,1),(1-2a,1) = 8–11; middle triple points
+(c+R,1/2), (1-c-R,1/2) = 12, 13. -/
+
+def msCenter : Fin 8 → ℚ × ℚ :=
+  ![((208603 / 1000000 : ℚ), (155694 / 1000000 : ℚ)),
+    ((791397 / 1000000 : ℚ), (155694 / 1000000 : ℚ)),
+    ((208603 / 1000000 : ℚ), (844306 / 1000000 : ℚ)),
+    ((791397 / 1000000 : ℚ), (844306 / 1000000 : ℚ)),
+    ((179393 / 1000000 : ℚ), (1 / 2 : ℚ)),
+    ((820607 / 1000000 : ℚ), (1 / 2 : ℚ)),
+    ((1 / 2 : ℚ), (246782 / 1000000 : ℚ)),
+    ((1 / 2 : ℚ), (753218 / 1000000 : ℚ))]
+
+def boxHalf : ℚ := 1 / 400
+
+def msBox (i : Fin 8) : Rect :=
+  ⟨(msCenter i).1 - boxHalf, (msCenter i).1 + boxHalf,
+   (msCenter i).2 - boxHalf, (msCenter i).2 + boxHalf⟩
+
+/-- Owner facility of each contact type. -/
+def msOwner : Fin 14 → Fin 8 := ![0, 1, 2, 3, 0, 1, 2, 3, 6, 6, 7, 7, 4, 5]
+
+/-- Active facility sets of the fourteen contact types. -/
+def msAct : Fin 14 → List (Fin 8) :=
+  ![[0], [1], [2], [3], [0, 4], [1, 5], [2, 4], [3, 5], [0, 6], [1, 6], [2, 7], [3, 7],
+    [4, 6, 7], [5, 6, 7]]
+
+/-- Escape directions used in the local-maximum argument. -/
+def msW : Fin 14 → ℚ × ℚ :=
+  ![(0, 0), (0, 0), (0, 0), (0, 0), (0, -1), (0, -1), (0, 1), (0, 1),
+    (1, 0), (-1, 0), (1, 0), (-1, 0), (-1, 0), (1, 0)]
+
+/-- Improving facility directions: corner disks move horizontally outward, side disks move
+inward, bottom/top disks move toward their sides. -/
+def msD : Fin 8 → ℚ × ℚ :=
+  ![(-1, 0), (1, 0), (-1, 0), (1, 0), (1, 0), (-1, 0), (0, -1), (0, 1)]
+
+/-- 0.2568 -/
+def Rlo : ℚ := 321 / 1250
+/-- 0.2604 -/
+def Rhi : ℚ := 651 / 2500
+
+def msData : CertData where
+  box := msBox
+  owner := msOwner
+  act := msAct
+  wv := msW
+  dv := msD
+  r2lo := Rlo ^ 2
+  rhi2 := Rhi ^ 2
+  kappa := 1 / 20
+
+/-- Robust quadtree: strict leaves and contact leaves (112 leaves). -/
+def msTree : QT :=
+  (.N (.N (.N (.C 0) (.S 0) (.S 0) (.S 0)) (.N (.S 0) (.C 8) (.S 0) (.S 6)) (.N (.C 4) (.S 0) (.S
+  4) (.S 4)) (.N (.N (.S 0) (.S 0) (.S 0) (.S 6)) (.S 6) (.S 4) (.N (.S 6) (.S 6) (.C 12) (.N (.S
+  6) (.S 6) (.C 12) (.N (.S 6) (.S 6) (.C 12) (.S 6)))))) (.N (.N (.C 9) (.S 1) (.S 6) (.S 1)) (.N
+  (.S 1) (.C 1) (.S 1) (.S 1)) (.N (.S 6) (.N (.S 1) (.S 1) (.S 6) (.S 1)) (.N (.S 6) (.S 6) (.N
+  (.S 6) (.S 6) (.N (.S 6) (.S 6) (.S 6) (.C 13)) (.C 13)) (.C 13)) (.S 5)) (.N (.S 1) (.C 5) (.S
+  5) (.S 5))) (.N (.N (.S 4) (.S 4) (.C 6) (.S 2)) (.N (.S 4) (.N (.C 12) (.N (.C 12) (.N (.C 12)
+  (.S 7) (.S 7) (.S 7)) (.S 7) (.S 7)) (.S 7) (.S 7)) (.N (.S 2) (.S 7) (.S 2) (.S 2)) (.S 7)) (.N
+  (.S 2) (.S 2) (.C 2) (.S 2)) (.N (.S 2) (.S 7) (.S 2) (.C 10))) (.N (.N (.N (.N (.N (.S 7) (.C
+  13) (.S 7) (.S 7)) (.C 13) (.S 7) (.S 7)) (.C 13) (.S 7) (.S 7)) (.S 5) (.S 7) (.N (.S 7) (.S 3)
+  (.S 3) (.S 3))) (.N (.S 5) (.S 5) (.S 3) (.C 7)) (.N (.S 7) (.S 3) (.C 11) (.S 3)) (.N (.S 3)
+  (.S 3) (.S 3) (.C 3))))
+
+theorem msData_ok : dataOK msData = true := by decide +kernel
+
+theorem msTree_ok : check msData msTree unitRect = true := by decide +kernel
+
+/-- The corner (0,0) is at squared distance at least `Rlo²` from every facility box. -/
+theorem msCorner_ok : (List.finRange 8).all
+    (fun i => decide (msData.r2lo ≤ minSq ⟨0, 0, 0, 0⟩ (msData.box i))) = true := by
+  decide +kernel
+
+/-- **Robust non-rigidity near Melissen–Schuur.**  Every configuration with each center
+within `1/400` (in each coordinate) of the corresponding rounded Melissen–Schuur center,
+covering the closed unit square at a radius `R ≤ 0.2604`, satisfies `ρ₈(V) < R` for every
+finite `V ⊆ Q`.  No symmetry, optimality or contact structure of `F` is assumed. -/
+theorem ms_robust (F : Fin 8 → Pt) (hF : ∀ i, inRect (msBox i) (F i)) (R : ℝ)
+    (hR : R ≤ (Rhi : ℝ)) (hcov : Cover Q F R) :
+    ∀ V : Finset Pt, (∀ v ∈ V, v ∈ Q) → rho 8 (V : Set Pt) < R := by
+  have hB : BoxesHold msData F := hF
+  have hlo : ((msData.r2lo : ℚ) : ℝ) ≤ R ^ 2 :=
+    point_forces_lo msData F hB (0, 0) (by
+      refine ⟨?_, ?_, ?_, ?_⟩ <;> simp) msCorner_ok R hcov.2
+  have hhi : R ^ 2 ≤ ((msData.rhi2 : ℚ) : ℝ) := by
+    have h0 := hcov.1
+    have : ((msData.rhi2 : ℚ) : ℝ) = (Rhi : ℝ) ^ 2 := by
+      simp [msData]
+    rw [this]
+    exact pow_le_pow_left₀ h0 hR 2
+  exact robust_finite msData msData_ok msTree msTree_ok F hB R hlo hhi hcov
+
+/-! ## Symmetries of the square and the conditional non-attainment theorem -/
+
+/-- The eight symmetries of the closed unit square. -/
+def dsym (g : Fin 8) (x : Pt) : Pt :=
+  (![(x.1, x.2), (1 - x.1, x.2), (x.1, 1 - x.2), (1 - x.1, 1 - x.2),
+     (x.2, x.1), (1 - x.2, x.1), (x.2, 1 - x.1), (1 - x.2, 1 - x.1)] : Fin 8 → Pt) g
+
+/-- Inverse symmetry. -/
+def dinv (g : Fin 8) : Fin 8 := (![0, 1, 2, 3, 4, 6, 5, 7] : Fin 8 → Fin 8) g
+
+theorem dsym_sqd (g : Fin 8) (x y : Pt) : sqd (dsym g x) (dsym g y) = sqd x y := by
+  fin_cases g <;> simp [dsym, sqd] <;> ring
+
+theorem dsym_mem (g : Fin 8) {x : Pt} (hx : x ∈ Q) : dsym g x ∈ Q := by
+  obtain ⟨h1, h2, h3, h4⟩ := hx
+  fin_cases g <;> refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [dsym] <;> linarith
+
+theorem dsym_dinv (g : Fin 8) (y : Pt) : dsym g (dsym (dinv g) y) = y := by
+  fin_cases g <;> simp [dsym, dinv]
+
+/-- Coverings of the square are invariant under symmetries and relabelings. -/
+theorem cover_transfer (F : Fin 8 → Pt) (R : ℝ) (hcov : Cover Q F R) (g : Fin 8)
+    (π : Equiv.Perm (Fin 8)) : Cover Q (fun i => dsym g (F (π i))) R := by
+  refine ⟨hcov.1, fun y hy => ?_⟩
+  obtain ⟨i, hi⟩ := hcov.2 (dsym (dinv g) y) (dsym_mem _ hy)
+  refine ⟨π.symm i, ?_⟩
+  simp only [Equiv.apply_symm_apply]
+  rw [← dsym_dinv g y, dsym_sqd]
+  exact hi
+
+/-- An optimal covering in the robust boxes forces P8-NONATT. -/
+theorem nonatt_of_boxed_opt
+    (h : ∃ F : Fin 8 → Pt, (∀ i, inRect (msBox i) (F i)) ∧ Cover Q F (rho 8 Q)) :
+    P8_NONATT := by
+  obtain ⟨F, hF, hcov⟩ := h
+  have hR : rho 8 Q ≤ (Rhi : ℝ) := by
+    have h1 := P8F.main.2.2.1
+    have h2 := P8F.main.2.1
+    have h3 : ((260300105886524943670508646552 / 1000000000000000000000000000000 : ℝ)) ≤
+        ((Rhi : ℚ) : ℝ) := by
+      simp only [Rhi]
+      norm_num
+    linarith
+  exact ms_robust F hF (rho 8 Q) hR hcov
+
+/-- **Localization hypothesis.**  Every optimal covering of the square lies, after a
+symmetry of the square and a relabeling of its centers, in the robust boxes. -/
+def LocHyp : Prop :=
+  ∀ F : Fin 8 → Pt, (∀ i, F i ∈ Q) → Cover Q F (rho 8 Q) →
+    ∃ (g : Fin 8) (π : Equiv.Perm (Fin 8)), ∀ i, inRect (msBox i) (dsym g (F (π i)))
+
+/-- **Conditional non-attainment.**  The localization hypothesis implies P8-NONATT. -/
+theorem nonatt_of_loc (hloc : LocHyp) : P8_NONATT := by
+  obtain ⟨F, hFQ, hcov⟩ := rho_attained (p := 8) (by norm_num) (subset_refl Q)
+  obtain ⟨g, π, hbox⟩ := hloc F hFQ hcov
+  exact nonatt_of_boxed_opt ⟨_, hbox, cover_transfer F _ hcov g π⟩
+
+/-- The rational family member at `R_hi` (from `P8F.ms_witness`) lies in the robust boxes,
+so the boxes contain the Melissen–Schuur configuration (sanity check of the instance). -/
+theorem witness_in_boxes :
+    ∀ i, inRect (msBox i) (msC
+      (104301726073515497134030433102145614571321329/500000000000000000000000000000000000000000000)
+      (155694395778645313765166016268711023205879543/1000000000000000000000000000000000000000000000)
+      (179393303036420326585049225294941200436022537/1000000000000000000000000000000000000000000000)
+      (24678218823076248595573624228358774155270037/100000000000000000000000000000000000000000000)
+      i) := by
+  intro i
+  fin_cases i <;> simp only [inRect, msBox, msCenter, boxHalf, msC] <;> norm_num
+
+end P8R

@@ -1,0 +1,4 @@
+localization mode: 2 labeled acceptance boxes (half-width 0.0025), second-order leaf nfr
+check: |sum mu J| = 5.55e-17, eig(H*) min 0.0522
+L=0.26030 frontier 206 boxes after 229 pre-nodes (lag=True, split=look)
+L=0.26030 TOTAL {'nodes': 73089, 'W': 1311, 'E': 463, 'G': 33355, 'Q': 1382, 'A': 1, 'capped': 2, 'open': 40, 'subtrees_capped_resolved_min': np.float64(0.1335665753137132), 'subtrees': 206, 'resolved_volume_fraction_mean': 0.4098512550752806} wall 1625s

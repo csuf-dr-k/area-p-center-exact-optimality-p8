@@ -1,0 +1,39 @@
+{
+  "format": "pcenter-attainment-certificate-v1-proposal",
+  "status": "UNPOPULATED_NOT_A_PROOF",
+  "p": 8,
+  "region": "closed unit square [0,1]^2",
+  "distance": "Euclidean, with squared-distance inequalities",
+  "exact_scalars": {
+    "notes": "Represent all algebraic constants by formal polynomial relations AND verified isolating conditions, or another exact proof-carrying field representation; strings of decimal digits are diagnostics only.",
+    "definitions": []
+  },
+  "target_radius": {
+    "status": "candidate only",
+    "reference": "reference/p8_radius_polynomial.json",
+    "exact_definition": null,
+    "isolation_proof": null
+  },
+  "center_coordinates": [],
+  "continuous_covering_certificate": {
+    "method": "tagged closed-triangle partition OR exact Voronoi polygon partition",
+    "region_vertices": [],
+    "regions": [],
+    "square_partition_proof": null,
+    "disk_containment_proof": null
+  },
+  "finite_witness": {
+    "vertices": [],
+    "critical_edges": [],
+    "edge_weight_certificates": [],
+    "noncolorability_checker": null,
+    "noncolorability_proof_object": null
+  },
+  "formal_proof": {
+    "lean_files": [],
+    "main_theorem": null,
+    "compile_logs": [],
+    "axiom_audit": null,
+    "source_hashes": []
+  }
+}

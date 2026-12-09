@@ -1,0 +1,13 @@
+# Raw #print axioms outputs, ExactOptimalityP8 (from researchctl strict-check logs)
+# Final file P8EMain.lean sha256 d8a23af328166e7c025a7b3aac55697477db2662cf891a11715ed1c4f17860ba
+'P8E.full' depends on axioms: [propext, Classical.choice, Quot.sound]    (run-00036-raw-axioms.txt)
+'P8E.main' depends on axioms: [propext, Classical.choice, Quot.sound]    (run-00039-raw-axioms.txt)
+'P8E.headline' depends on axioms: [propext, Classical.choice, Quot.sound]    (run-00042-raw-axioms.txt)
+'P8E.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]    (run-00045-raw-axioms.txt)
+'P8E.L' depends on axioms: [propext, Classical.choice, Quot.sound]    (run-00048-raw-axioms.txt)
+'P8E.N2' depends on axioms: [propext, Classical.choice, Quot.sound]    (run-00051-raw-axioms.txt)
+'P8E.R_MS_eq' depends on axioms: [propext, Classical.choice, Quot.sound]    (run-00032-raw-axioms.txt)
+'P8E.NF' depends on axioms: [propext, Classical.choice, Quot.sound]    (run-00016-raw-axioms.txt)
+'P8E.S1' depends on axioms: [propext, Classical.choice, Quot.sound]    (run-00012-raw-axioms.txt)
+'P8E.U' depends on axioms: [propext, Classical.choice, Quot.sound]    (run-00008-raw-axioms.txt)
+'P8E.C0' depends on axioms: [propext, Classical.choice, Quot.sound]    (run-00004-raw-axioms.txt)

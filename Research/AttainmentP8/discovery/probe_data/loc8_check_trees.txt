@@ -1,0 +1,3 @@
+python done 57s
+c++ sub 1.3s
+subtrees 40, identical node counts 40; python total 2058, c++ total 2058

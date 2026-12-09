@@ -1,0 +1,2 @@
+leaf2 at MS with zero width: bound - T = 0.000e+00 (np.float64(0.0), np.float64(0.0), np.float64(0.0), 0.0)
+outer 0.006 accept 0.0025 lin

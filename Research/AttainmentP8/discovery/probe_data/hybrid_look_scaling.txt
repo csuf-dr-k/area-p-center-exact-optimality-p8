@@ -1,0 +1,9 @@
+L=0.25650 frontier 446 boxes after 655 pre-nodes (lag=True, split=look)
+L=0.25650 TOTAL {'nodes': 32223, 'W': 7086, 'E': 5362, 'G': 3559, 'capped': 0, 'open': 0} wall 445s
+L=0.25800 frontier 444 boxes after 617 pre-nodes (lag=True, split=look)
+L=0.25800 TOTAL {'nodes': 123137, 'W': 24265, 'E': 17624, 'G': 19593, 'capped': 0, 'open': 0} wall 1843s
+L=0.25900 frontier 516 boxes after 667 pre-nodes (lag=True, split=look)
+Terminated                 timeout 3600 ~/miniconda3/envs/py311/bin/python3 -I hybrid8.py $L 34 10 300000 look 2>&1 | grep -E "TOTAL|frontier|Error"
+L=0.25980 frontier 610 boxes after 785 pre-nodes (lag=True, split=look)
+
+[killed]

@@ -1,0 +1,43 @@
+census rows (Lloyd covrad <= 0.2625): 406614
+rows <= 0.2615: 272901; coarse symmetry classes (grid 1/50): 1334
+distinct refined local optima (mod symmetry, 0.01 sup-norm clusters): 109
+  covrad 0.2603001059  excess +0.000e+00  census hits   5089  sup-dist to MS images 0.0000
+  covrad 0.2604324963  excess +1.324e-04  census hits    391  sup-dist to MS images 0.0173
+  covrad 0.2605039904  excess +2.039e-04  census hits    214  sup-dist to MS images 0.0119
+  covrad 0.2605074157  excess +2.073e-04  census hits    131  sup-dist to MS images 0.0187
+  covrad 0.2605481432  excess +2.480e-04  census hits 130592  sup-dist to MS images 0.1605
+  covrad 0.2605920263  excess +2.919e-04  census hits  26900  sup-dist to MS images 0.1606
+  covrad 0.2606263111  excess +3.262e-04  census hits    529  sup-dist to MS images 0.0296
+  covrad 0.2606379317  excess +3.378e-04  census hits      7  sup-dist to MS images 0.0130
+  covrad 0.2606380490  excess +3.379e-04  census hits     79  sup-dist to MS images 0.0177
+  covrad 0.2607140116  excess +4.139e-04  census hits     11  sup-dist to MS images 0.0170
+  covrad 0.2607580165  excess +4.579e-04  census hits     31  sup-dist to MS images 0.0200
+  covrad 0.2607632770  excess +4.632e-04  census hits     60  sup-dist to MS images 0.0272
+  covrad 0.2607708963  excess +4.708e-04  census hits   5676  sup-dist to MS images 0.1607
+  covrad 0.2608163511  excess +5.162e-04  census hits     82  sup-dist to MS images 0.0256
+  covrad 0.2608700448  excess +5.699e-04  census hits     98  sup-dist to MS images 0.0401
+  covrad 0.2608776786  excess +5.776e-04  census hits     12  sup-dist to MS images 0.0337
+  covrad 0.2609409470  excess +6.408e-04  census hits     41  sup-dist to MS images 0.0200
+  covrad 0.2609461809  excess +6.461e-04  census hits   9566  sup-dist to MS images 0.1610
+  covrad 0.2609656207  excess +6.655e-04  census hits     33  sup-dist to MS images 0.0207
+  covrad 0.2609730777  excess +6.730e-04  census hits      8  sup-dist to MS images 0.0206
+  covrad 0.2609934288  excess +6.933e-04  census hits  37930  sup-dist to MS images 0.1579
+  covrad 0.2610297315  excess +7.296e-04  census hits   4080  sup-dist to MS images 0.1585
+  covrad 0.2610451080  excess +7.450e-04  census hits     15  sup-dist to MS images 0.0258
+  covrad 0.2610462368  excess +7.461e-04  census hits     41  sup-dist to MS images 0.0364
+  covrad 0.2610478842  excess +7.478e-04  census hits     42  sup-dist to MS images 0.0343
+  covrad 0.2610698766  excess +7.698e-04  census hits    184  sup-dist to MS images 0.1586
+  covrad 0.2610704685  excess +7.704e-04  census hits   3887  sup-dist to MS images 0.1611
+  covrad 0.2610740431  excess +7.739e-04  census hits    667  sup-dist to MS images 0.1563
+  covrad 0.2610779055  excess +7.778e-04  census hits   2635  sup-dist to MS images 0.1575
+  covrad 0.2610927311  excess +7.926e-04  census hits      7  sup-dist to MS images 0.0331
+  covrad 0.2610970886  excess +7.970e-04  census hits    408  sup-dist to MS images 0.1577
+  covrad 0.2611028881  excess +8.028e-04  census hits  15957  sup-dist to MS images 0.1624
+  covrad 0.2611168629  excess +8.168e-04  census hits     61  sup-dist to MS images 0.1618
+  covrad 0.2611220479  excess +8.219e-04  census hits     13  sup-dist to MS images 0.0436
+  covrad 0.2611291451  excess +8.290e-04  census hits     75  sup-dist to MS images 0.1572
+  covrad 0.2611292272  excess +8.291e-04  census hits      2  sup-dist to MS images 0.0338
+  covrad 0.2611339953  excess +8.339e-04  census hits     48  sup-dist to MS images 0.1554
+  covrad 0.2611360905  excess +8.360e-04  census hits   1608  sup-dist to MS images 0.1609
+  covrad 0.2611363216  excess +8.362e-04  census hits     52  sup-dist to MS images 0.1559
+  covrad 0.2611377131  excess +8.376e-04  census hits    292  sup-dist to MS images 0.1536

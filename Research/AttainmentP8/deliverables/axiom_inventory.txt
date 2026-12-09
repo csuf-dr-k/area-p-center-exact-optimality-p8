@@ -1,0 +1,91 @@
+# Raw #print axioms lines from the strict checks of P8Main.lean (sha256 3ff8f3be65b78097b276f4d931aee35b8cb992c22684eb0059dc151829cea579)
+# Policy: allowlist {propext, Classical.choice, Quot.sound}; all audits RESULT: PASSED
+run-00047-raw-axioms.txt: 'P8F.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+run-00050-raw-axioms.txt: 'P8F.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+run-00053-raw-axioms.txt: 'P8F.fidelity' depends on axioms: [propext, Classical.choice, Quot.sound]
+run-00056-raw-axioms.txt: 'P8F.P28_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+run-00059-raw-axioms.txt: 'P8F.ms_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+run-00062-raw-axioms.txt: 'P8F.ms_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+run-00065-raw-axioms.txt: 'P8F.nonatt_of_fam' depends on axioms: [propext, Classical.choice, Quot.sound]
+run-00068-raw-axioms.txt: 'P8F.ms_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+run-00071-raw-axioms.txt: 'P8F.ms_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+run-00074-raw-axioms.txt: 'PC.P8_ATT_iff_not_NONATT' depends on axioms: [propext, Classical.choice, Quot.sound]
+run-00077-raw-axioms.txt: 'PC.rho_eq_rhoIS' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# audit_theorem.sh results
+run-00046-audit.txt: Theorem: P8F.headline -> RESULT: PASSED (no unauthorized axioms)
+run-00049-audit.txt: Theorem: P8F.main -> RESULT: PASSED (no unauthorized axioms)
+run-00052-audit.txt: Theorem: P8F.fidelity -> RESULT: PASSED (no unauthorized axioms)
+run-00055-audit.txt: Theorem: P8F.P28_root -> RESULT: PASSED (no unauthorized axioms)
+run-00058-audit.txt: Theorem: P8F.ms_finite -> RESULT: PASSED (no unauthorized axioms)
+run-00061-audit.txt: Theorem: P8F.ms_cover -> RESULT: PASSED (no unauthorized axioms)
+run-00064-audit.txt: Theorem: P8F.nonatt_of_fam -> RESULT: PASSED (no unauthorized axioms)
+run-00067-audit.txt: Theorem: P8F.ms_lower -> RESULT: PASSED (no unauthorized axioms)
+run-00070-audit.txt: Theorem: P8F.ms_witness -> RESULT: PASSED (no unauthorized axioms)
+run-00073-audit.txt: Theorem: PC.P8_ATT_iff_not_NONATT -> RESULT: PASSED (no unauthorized axioms)
+run-00076-audit.txt: Theorem: PC.rho_eq_rhoIS -> RESULT: PASSED (no unauthorized axioms)
+
+# verify.sh results
+run-00045-verify.txt: RESULT: PASSED (no errors or warnings)
+run-00048-verify.txt: RESULT: PASSED (no errors or warnings)
+run-00051-verify.txt: RESULT: PASSED (no errors or warnings)
+run-00054-verify.txt: RESULT: PASSED (no errors or warnings)
+run-00057-verify.txt: RESULT: PASSED (no errors or warnings)
+run-00060-verify.txt: RESULT: PASSED (no errors or warnings)
+run-00063-verify.txt: RESULT: PASSED (no errors or warnings)
+run-00066-verify.txt: RESULT: PASSED (no errors or warnings)
+run-00069-verify.txt: RESULT: PASSED (no errors or warnings)
+run-00072-verify.txt: RESULT: PASSED (no errors or warnings)
+run-00075-verify.txt: RESULT: PASSED (no errors or warnings)
+
+# Raw #print axioms lines from the strict checks of P8Robust.lean (sha256 8a33b99534d64967f930883be605f05ddba3b062dc3343e9b735289cfdd0b657), 2026-11-30
+# Policy: allowlist {propext, Classical.choice, Quot.sound}; all audits RESULT: PASSED
+run-00081-raw-axioms.txt: 'P8R.ms_robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+run-00084-raw-axioms.txt: 'P8R.nonatt_of_loc' depends on axioms: [propext, Classical.choice, Quot.sound]
+run-00087-raw-axioms.txt: 'P8R.nonatt_of_boxed_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+run-00090-raw-axioms.txt: 'P8R.robust_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+run-00093-raw-axioms.txt: 'P8R.msTree_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+run-00096-raw-axioms.txt: 'P8R.cover_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+run-00099-raw-axioms.txt: 'P8R.witness_in_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Lean pilot (2026-12-01): P8Loc.lean (sha256 567fae5b…87ba3e) and P8Pilot.lean (sha256 43e4ab2e…98aada)
+run-00100-verify.txt: P8Loc.lean RESULT: PASSED (no errors or warnings)
+run-00101-audit.txt: Theorem: P8X.runP3_sound -> RESULT: PASSED (no unauthorized axioms)
+run-00102-raw-axioms.txt: 'P8X.runP3_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+run-00103-verify.txt: P8Pilot.lean RESULT: PASSED (no errors or warnings)
+run-00104-audit.txt: Theorem: P8X.p5_good -> RESULT: PASSED (no unauthorized axioms)
+run-00105-raw-axioms.txt: 'P8X.p5_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Radial leaf (2026-12-01): P8Rad.lean (sha256 38ed8242…628b42) and P8NearPilot.lean (sha256 133e227d…2b04e2)
+run-00113-verify.txt: P8Rad.lean RESULT: PASSED (no errors or warnings)
+run-00114-audit.txt: Theorem: P8Rad.radial_excl -> RESULT: PASSED (no unauthorized axioms)
+run-00115-raw-axioms.txt: 'P8Rad.radial_excl' depends on axioms: [propext, Classical.choice, Quot.sound]
+run-00110-verify.txt: P8NearPilot.lean RESULT: PASSED (no errors or warnings)
+run-00111-audit.txt: Theorem: P8N.p3_good -> RESULT: PASSED (no unauthorized axioms)
+run-00112-raw-axioms.txt: 'P8N.p3_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Formal assembly (2026-12-03): P8Assembly.lean (sha256 82eec1b5…a65cff)
+run-00119-raw-axioms.txt: 'P8A.nonatt_of_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+run-00122-raw-axioms.txt: 'P8A.loc_of_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+run-00125-raw-axioms.txt: 'P8A.acc1_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+run-00117/00120/00123-verify.txt: P8Assembly.lean RESULT: PASSED (no errors or warnings); audits 00118/00121/00124 PASSED
+
+# Acceptance pilot (2026-12-03): P8AccPilot.lean (sha256 7e3abafa…0b1273), AXIOM-AUDITED
+run-00126-verify.txt: PASS, exit 0
+run-00127-audit.txt: PASS, exit 0
+run-00128-raw-axioms.txt: 'P8A.nonatt_of_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Size reduction (2026-12-03): P8LocC.lean (sha256 329f6577…d94a1d) and P8CompPilot.lean (sha256 09abcf03…cffeef)
+run-00129-verify.txt: P8LocC.lean RESULT: PASSED (no errors or warnings)
+run-00130-audit.txt: Theorem: P8X.runC_sound -> RESULT: PASSED (no unauthorized axioms)
+run-00131-raw-axioms.txt: 'P8X.runC_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+run-00132/00133-verify/audit (earlier P8CompPilot, sha256 9b79237b…): FAILED on 21 linter warnings only (0 errors); run-00134-raw-axioms.txt: 'P8A.pilot_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+run-00135-verify.txt: P8CompPilot.lean RESULT: PASSED (no errors or warnings)
+run-00136-audit.txt: Theorem: P8A.pilot_good -> RESULT: PASSED (no unauthorized axioms)
+run-00137-raw-axioms.txt: 'P8A.pilot_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Full program (2026-12-04): cert/P8Cert/Final.lean (sha256 b8ea2e87…a04920), imports the whole P8Cert library
+run-00138-verify.txt: cert/P8Cert/Final.lean RESULT: PASSED (no errors or warnings)
+run-00139-audit.txt: Theorem: P8A.p8_nonatt -> RESULT: PASSED (no unauthorized axioms)
+run-00140-raw-axioms.txt: 'P8A.p8_nonatt' depends on axioms: [propext, Classical.choice, Quot.sound]
+lake build (276 modules, generators/full/buildlogs/): 276 OK, 0 warnings, 0 errors; confirmation build generators/full/lake_build_P8Cert.log clean

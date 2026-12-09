@@ -1,0 +1,307 @@
+
+/-! # Part A: formal assembly of the localization hypothesis (2026-12-03)
+
+Generic part (no certificate data).  It connects the p = 8 localization checker `P8X` (Part L) with the
+conditional theorem `P8R.nonatt_of_loc` (Part R):
+
+* the **anchor labeling** for eight facilities and seven anchors: in every covering of the square at
+  radius `r ≤ 0.2604`, seven distinct facilities cover the seven (pairwise more than `2r` apart) anchors,
+  so after a relabeling facility `k` covers anchor `k`;
+* the **root box**: facility `k < 7` then lies in the square around anchor `k` of half-width
+  `RT = 0.260300106 ≥ R_hi`, and facility 7 anywhere in the square (`rootOK`);
+* **acceptance**: a box whose image under a symmetry of the square and a relabeling lies in the robust
+  boxes `P8R.msBox` is good for the localization goal (`acc_good`);
+* `loc_of_root`: if the root box is good for the localization goal, `P8R.LocHyp` holds.
+-/
+
+namespace P8A
+
+open PC P8X
+
+/-- Threshold of the localization certificates, `L = Ln / Ld = 0.260300107`. -/
+def Ln : ℕ := 260300107
+def Ld : ℕ := 1000000000
+
+/-- The localization goal: the conclusion of `P8R.LocHyp` for one configuration. -/
+def LocGoal (G : Fin 8 → ℝ × ℝ) : Prop :=
+  ∃ (g : Fin 8) (π : Equiv.Perm (Fin 8)), ∀ i, P8R.inRect (P8R.msBox i) (P8R.dsym g (G (π i)))
+
+/-! ## Anchor labeling -/
+
+/-- The anchors as rational points. -/
+def anchorQ (k : Fin 7) : ℚ × ℚ := (((ancN k).1 : ℚ) / SC, ((ancN k).2 : ℚ) / SC)
+
+theorem anchor_eq (k : Fin 7) : anchor k = (((anchorQ k).1 : ℝ), ((anchorQ k).2 : ℝ)) := by
+  simp [anchor, anchorQ, ptN]
+
+theorem anchorQ_sep : ∀ i j : Fin 7, i ≠ j →
+    (7 / 25 : ℚ) ≤ ((anchorQ i).1 - (anchorQ j).1) ^ 2 + ((anchorQ i).2 - (anchorQ j).2) ^ 2 := by
+  decide +kernel
+
+theorem anchorQ_in : ∀ k : Fin 7,
+    0 ≤ (anchorQ k).1 ∧ (anchorQ k).1 ≤ 1 ∧ 0 ≤ (anchorQ k).2 ∧ (anchorQ k).2 ≤ 1 := by
+  decide +kernel
+
+theorem anchors_separated (i j : Fin 7) (hij : i ≠ j) :
+    (7 / 25 : ℝ) ≤ sqDist (anchor i) (anchor j) := by
+  have h := (Rat.cast_le (K := ℝ)).mpr (anchorQ_sep i j hij)
+  push_cast at h
+  rw [anchor_eq, anchor_eq]
+  unfold sqDist
+  exact h
+
+theorem anchor_in_square (k : Fin 7) : inUnitSquare (anchor k) := by
+  obtain ⟨h1, h2, h3, h4⟩ := anchorQ_in k
+  rw [anchor_eq]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> dsimp only
+  · exact_mod_cast h1
+  · exact_mod_cast h2
+  · exact_mod_cast h3
+  · exact_mod_cast h4
+
+theorem same_disk_pair_bound (x y z : RealPoint) (B : ℝ)
+    (hx : sqDist x z ≤ B) (hy : sqDist y z ≤ B) : sqDist x y ≤ 4 * B := by
+  dsimp [sqDist] at *
+  nlinarith [sq_nonneg ((x.1 - z.1) + (y.1 - z.1)), sq_nonneg ((x.2 - z.2) + (y.2 - z.2))]
+
+/-- Distinct anchors are covered by distinct facilities. -/
+theorem anchor_labeling (F : Fin 8 → RealPoint) (B : ℝ) (hB : B < 7 / 100)
+    (hcover : ∀ k : Fin 7, ∃ i : Fin 8, sqDist (anchor k) (F i) ≤ B) :
+    ∃ σ : Fin 7 → Fin 8, Function.Injective σ ∧ ∀ k : Fin 7, sqDist (anchor k) (F (σ k)) ≤ B := by
+  classical
+  let σ : Fin 7 → Fin 8 := fun k => Classical.choose (hcover k)
+  have hσ : ∀ k, sqDist (anchor k) (F (σ k)) ≤ B := fun k => Classical.choose_spec (hcover k)
+  refine ⟨σ, ?_, hσ⟩
+  intro i j heq
+  by_contra hne
+  have hsep := anchors_separated i j hne
+  have hj : sqDist (anchor j) (F (σ i)) ≤ B := by rw [heq]; exact hσ j
+  have := same_disk_pair_bound (anchor i) (anchor j) (F (σ i)) B (hσ i) hj
+  linarith
+
+/-- An injection `Fin 7 → Fin 8` extends to a permutation of `Fin 8`. -/
+theorem extend_perm (σ : Fin 7 → Fin 8) (hσ : Function.Injective σ) :
+    ∃ π : Equiv.Perm (Fin 8), ∀ k : Fin 7, π k.castSucc = σ k := by
+  classical
+  obtain ⟨j, hj⟩ : ∃ j : Fin 8, ∀ k, σ k ≠ j := by
+    by_contra h
+    have hs : Function.Surjective σ := by
+      intro j
+      by_contra hn
+      exact h ⟨j, fun k hk => hn ⟨k, hk⟩⟩
+    have := Fintype.card_le_of_surjective σ hs
+    simp at this
+  let f : Fin 8 → Fin 8 := fun i => Fin.lastCases j σ i
+  have hfc : ∀ k : Fin 7, f k.castSucc = σ k := fun k => by simp [f]
+  have hfl : f (Fin.last 7) = j := Fin.lastCases_last
+  have hf : Function.Injective f := by
+    intro a b hab
+    induction a using Fin.lastCases with
+    | last =>
+        induction b using Fin.lastCases with
+        | last => rfl
+        | cast b => rw [hfl, hfc] at hab; exact absurd hab.symm (hj b)
+    | cast a =>
+        induction b using Fin.lastCases with
+        | last => rw [hfl, hfc] at hab; exact absurd hab (hj a)
+        | cast b => rw [hfc, hfc] at hab; rw [hσ hab]
+  exact ⟨Equiv.ofBijective f (Finite.injective_iff_bijective.mp hf), fun k => hfc k⟩
+
+/-- **Anchor labeling (p = 8).**  After a relabeling, facility `k` covers anchor `k` (`k < 7`). -/
+theorem anchor_relabel (F : Fin 8 → RealPoint) (r : ℝ) (hr : r ^ 2 < 7 / 100)
+    (hcover : ∀ x : RealPoint, inUnitSquare x → ∃ i : Fin 8, sqDist x (F i) ≤ r ^ 2) :
+    ∃ π : Equiv.Perm (Fin 8),
+      (∀ k : Fin 7, sqDist (anchor k) (F (π k.castSucc)) ≤ r ^ 2) ∧
+      ∀ x : RealPoint, inUnitSquare x → ∃ i : Fin 8, sqDist x (F (π i)) ≤ r ^ 2 := by
+  obtain ⟨σ, hinj, hσ⟩ := anchor_labeling F (r ^ 2) hr (fun k => hcover _ (anchor_in_square k))
+  obtain ⟨π, hπ⟩ := extend_perm σ hinj
+  refine ⟨π, fun k => by rw [hπ]; exact hσ k, fun x hx => ?_⟩
+  obtain ⟨i, hi⟩ := hcover x hx
+  exact ⟨π.symm i, by simpa using hi⟩
+
+/-! ## The root box -/
+
+/-- Half-width of the root squares, `RT = 0.260300106 ≥ R_hi ≥ ρ₈(Q)`. -/
+def RT : ℚ := 260300106 / 1000000000
+
+/-- Box `b` contains the part of the square within `RT` (per coordinate) of anchor `k`. -/
+def rootOne (k : Fin 7) (b : NRect) : Bool :=
+  decide ((b.x0 : ℚ) ≤ (SC : ℚ) * max 0 ((anchorQ k).1 - RT)) &&
+  decide ((SC : ℚ) * min 1 ((anchorQ k).1 + RT) ≤ b.x1) &&
+  decide ((b.y0 : ℚ) ≤ (SC : ℚ) * max 0 ((anchorQ k).2 - RT)) &&
+  decide ((SC : ℚ) * min 1 ((anchorQ k).2 + RT) ≤ b.y1)
+
+/-- Box `b` contains the whole square. -/
+def fullOne (b : NRect) : Bool := decide (b.x0 = 0) && Nat.ble SC b.x1 && decide (b.y0 = 0) && Nat.ble SC b.y1
+
+def rootOK (B : Box8) : Bool :=
+  (List.finRange 7).all (fun k => rootOne k (B.get k.castSucc)) && fullOne (B.get (Fin.last 7))
+
+theorem rootOK_anc (B : Box8) (h : rootOK B = true) (k : Fin 7) (f : RealPoint) (hf : inUnitSquare f)
+    (r : ℝ) (hr0 : 0 ≤ r) (hrL : r ≤ (RT : ℝ)) (hd : sqDist (anchor k) f ≤ r ^ 2) :
+    zIn (B.get k.castSucc) f := by
+  have h' : rootOne k (B.get k.castSucc) = true := by
+    simp only [rootOK, Bool.and_eq_true, List.all_eq_true] at h
+    exact h.1 k (List.mem_finRange k)
+  simp only [rootOne, Bool.and_eq_true, decide_eq_true_eq] at h'
+  obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := h'
+  rw [anchor_eq k] at hd
+  set ax : ℝ := ((anchorQ k).1 : ℝ)
+  set ay : ℝ := ((anchorQ k).2 : ℝ)
+  set b := B.get k.castSucc
+  have hS := SC_pos
+  obtain ⟨f1, f2, f3, f4⟩ := hf
+  unfold sqDist at hd
+  simp only at hd
+  have hxx := abs_le_of_sq_le_sq' (show (f.1 - ax) ^ 2 ≤ r ^ 2 by nlinarith [sq_nonneg (ay - f.2)]) hr0
+  have hyy := abs_le_of_sq_le_sq' (show (f.2 - ay) ^ 2 ≤ r ^ 2 by nlinarith [sq_nonneg (ax - f.1)]) hr0
+  have c1 : ((b.x0 : ℕ) : ℝ) ≤ (SC : ℝ) * max 0 (ax - (RT : ℝ)) := by
+    have := (Rat.cast_le (K := ℝ)).mpr h1
+    push_cast at this ⊢
+    exact this
+  have c2 : (SC : ℝ) * min 1 (ax + (RT : ℝ)) ≤ ((b.x1 : ℕ) : ℝ) := by
+    have := (Rat.cast_le (K := ℝ)).mpr h2
+    push_cast at this ⊢
+    exact this
+  have c3 : ((b.y0 : ℕ) : ℝ) ≤ (SC : ℝ) * max 0 (ay - (RT : ℝ)) := by
+    have := (Rat.cast_le (K := ℝ)).mpr h3
+    push_cast at this ⊢
+    exact this
+  have c4 : (SC : ℝ) * min 1 (ay + (RT : ℝ)) ≤ ((b.y1 : ℕ) : ℝ) := by
+    have := (Rat.cast_le (K := ℝ)).mpr h4
+    push_cast at this ⊢
+    exact this
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · have : max 0 (ax - (RT : ℝ)) ≤ f.1 := max_le f1 (by linarith [hxx.1])
+    nlinarith
+  · have : f.1 ≤ min 1 (ax + (RT : ℝ)) := le_min f2 (by linarith [hxx.2])
+    nlinarith
+  · have : max 0 (ay - (RT : ℝ)) ≤ f.2 := max_le f3 (by linarith [hyy.1])
+    nlinarith
+  · have : f.2 ≤ min 1 (ay + (RT : ℝ)) := le_min f4 (by linarith [hyy.2])
+    nlinarith
+
+theorem rootOK_free (B : Box8) (h : rootOK B = true) (f : RealPoint) (hf : inUnitSquare f) :
+    zIn (B.get (Fin.last 7)) f := by
+  have h' : fullOne (B.get (Fin.last 7)) = true := by
+    simp only [rootOK, Bool.and_eq_true] at h
+    exact h.2
+  simp only [fullOne, Bool.and_eq_true, decide_eq_true_eq, Nat.ble_eq] at h'
+  obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := h'
+  obtain ⟨f1, f2, f3, f4⟩ := hf
+  have hS := SC_pos
+  have e2 : (SC : ℝ) ≤ ((B.get (Fin.last 7)).x1 : ℝ) := by exact_mod_cast h2
+  have e4 : (SC : ℝ) ≤ ((B.get (Fin.last 7)).y1 : ℝ) := by exact_mod_cast h4
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [h1]; push_cast; positivity
+  · nlinarith
+  · rw [h3]; push_cast; positivity
+  · nlinarith
+
+/-! ## The localization hypothesis from a good root box -/
+
+/-- `ρ₈(Q) ≤ R_hi < RT`. -/
+theorem rho_le_RT : rho 8 Q ≤ (RT : ℝ) := by
+  have h1 := P8F.main.2.2.1
+  have h2 := P8F.main.2.1
+  have h3 : ((260300105886524943670508646552 / 1000000000000000000000000000000 : ℝ)) ≤ ((RT : ℚ) : ℝ) := by
+    simp only [RT]
+    norm_num
+  linarith
+
+/-- **Assembly.**  If the root box passes `rootOK` and is good for the localization goal, the
+localization hypothesis holds. -/
+theorem loc_of_root (Root : Box8) (hroot : rootOK Root = true) (hgood : Good Ln Ld LocGoal Root) :
+    P8R.LocHyp := by
+  intro F hFQ hcov
+  set R := rho 8 Q with hRdef
+  have hR0 : 0 ≤ R := hcov.1
+  have hRT : R ≤ (RT : ℝ) := rho_le_RT
+  have hRT' : (RT : ℝ) = 260300106 / 1000000000 := by simp only [RT]; push_cast; ring
+  have hr2 : R ^ 2 < 7 / 100 := by
+    have : R ≤ 260300106 / 1000000000 := by linarith
+    nlinarith
+  have hcovX : ∀ x : RealPoint, inUnitSquare x → ∃ i : Fin 8, sqDist x (F i) ≤ R ^ 2 :=
+    fun x hx => hcov.2 x hx
+  obtain ⟨π, hanc, hcovπ⟩ := anchor_relabel F R hr2 hcovX
+  have hz : ∀ i, zIn (Root.get i) (F (π i)) := by
+    intro i
+    induction i using Fin.lastCases with
+    | last => exact rootOK_free Root hroot _ (hFQ _)
+    | cast k => exact rootOK_anc Root hroot k _ (hFQ _) R hR0 hRT (hanc k)
+  have hrr : (Ld : ℝ) ^ 2 * R ^ 2 ≤ (Ln : ℝ) ^ 2 := by
+    have h1 : R ≤ 260300107 / 1000000000 := by linarith
+    have h2 : (Ld : ℝ) * R ≤ Ln := by
+      simp only [Ln, Ld]; push_cast
+      linarith [mul_le_mul_of_nonneg_left h1 (by norm_num : (0 : ℝ) ≤ 1000000000)]
+    have h3 : 0 ≤ (Ld : ℝ) * R := by positivity
+    nlinarith
+  obtain ⟨g, σ, hb⟩ := hgood (fun i => F (π i)) hz R hrr hanc hcovπ
+  exact ⟨g, σ.trans π, fun i => hb i⟩
+
+/-! ## Acceptance boxes: images of the robust boxes `P8R.msBox` -/
+
+/-- The image of a scaled box under the symmetry `P8R.dsym g`, as a rational rectangle. -/
+def imgRect (g : Fin 8) (b : NRect) : P8R.Rect :=
+  let x0 : ℚ := (b.x0 : ℚ) / SC
+  let x1 : ℚ := (b.x1 : ℚ) / SC
+  let y0 : ℚ := (b.y0 : ℚ) / SC
+  let y1 : ℚ := (b.y1 : ℚ) / SC
+  (![⟨x0, x1, y0, y1⟩, ⟨1 - x1, 1 - x0, y0, y1⟩, ⟨x0, x1, 1 - y1, 1 - y0⟩, ⟨1 - x1, 1 - x0, 1 - y1, 1 - y0⟩,
+     ⟨y0, y1, x0, x1⟩, ⟨1 - y1, 1 - y0, x0, x1⟩, ⟨y0, y1, 1 - x1, 1 - x0⟩, ⟨1 - y1, 1 - y0, 1 - x1, 1 - x0⟩] :
+    Fin 8 → P8R.Rect) g
+
+theorem zIn_div (b : NRect) (p : RealPoint) (hp : zIn b p) :
+    (((b.x0 : ℚ) / SC : ℚ) : ℝ) ≤ p.1 ∧ p.1 ≤ (((b.x1 : ℚ) / SC : ℚ) : ℝ) ∧
+    (((b.y0 : ℚ) / SC : ℚ) : ℝ) ≤ p.2 ∧ p.2 ≤ (((b.y1 : ℚ) / SC : ℚ) : ℝ) := by
+  obtain ⟨h1, h2, h3, h4⟩ := hp
+  have hS := SC_pos
+  push_cast
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [div_le_iff₀ hS]; linarith
+  · rw [le_div_iff₀ hS]; linarith
+  · rw [div_le_iff₀ hS]; linarith
+  · rw [le_div_iff₀ hS]; linarith
+
+theorem img_in (g : Fin 8) (b : NRect) (p : RealPoint) (hp : zIn b p) :
+    P8R.inRect (imgRect g b) (P8R.dsym g p) := by
+  obtain ⟨h1, h2, h3, h4⟩ := zIn_div b p hp
+  fin_cases g <;> simp only [imgRect, P8R.dsym, P8R.inRect] <;> simp <;> push_cast at h1 h2 h3 h4 ⊢ <;>
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith
+
+def rectSubQ (a b : P8R.Rect) : Bool := decide (b.x0 ≤ a.x0 ∧ a.x1 ≤ b.x1 ∧ b.y0 ≤ a.y0 ∧ a.y1 ≤ b.y1)
+
+theorem rectSubQ_in (a b : P8R.Rect) (h : rectSubQ a b = true) (p : RealPoint) (hp : P8R.inRect a p) :
+    P8R.inRect b p := by
+  simp only [rectSubQ, decide_eq_true_eq] at h
+  obtain ⟨h1, h2, h3, h4⟩ := h
+  obtain ⟨p1, p2, p3, p4⟩ := hp
+  have c1 : (b.x0 : ℝ) ≤ a.x0 := by exact_mod_cast h1
+  have c2 : (a.x1 : ℝ) ≤ b.x1 := by exact_mod_cast h2
+  have c3 : (b.y0 : ℝ) ≤ a.y0 := by exact_mod_cast h3
+  have c4 : (a.y1 : ℝ) ≤ b.y1 := by exact_mod_cast h4
+  exact ⟨by linarith, by linarith, by linarith, by linarith⟩
+
+/-- Under symmetry `g` and relabeling `π`, the box `A` lies in the robust boxes. -/
+def accOK (A : Box8) (g : Fin 8) (π : Fin 8 → Fin 8) : Bool :=
+  (List.finRange 8).all fun i => rectSubQ (imgRect g (A.get (π i))) (P8R.msBox i)
+
+/-- **Acceptance link.**  Every configuration in an accepted box satisfies the localization goal. -/
+theorem acc_good (A : Box8) (g : Fin 8) (π : Equiv.Perm (Fin 8)) (h : accOK A g π = true) :
+    Good Ln Ld LocGoal A := by
+  intro G hG _ _ _ _
+  refine ⟨g, π, fun i => ?_⟩
+  have hi : rectSubQ (imgRect g (A.get (π i))) (P8R.msBox i) = true := by
+    simp only [accOK, List.all_eq_true] at h
+    exact h i (List.mem_finRange i)
+  exact rectSubQ_in _ _ hi _ (img_in g _ _ (hG (π i)))
+
+/-- Explicit permutation from a function and its inverse. -/
+def mkPerm (f g : Fin 8 → Fin 8) (h1 : ∀ i, g (f i) = i) (h2 : ∀ i, f (g i) = i) : Equiv.Perm (Fin 8) :=
+  ⟨f, g, h1, h2⟩
+
+/-- Goodness for the localization goal follows from goodness for every goal. -/
+theorem good_loc (B : Box8) (h : ∀ Goal : (Fin 8 → RealPoint) → Prop, Good Ln Ld Goal B) :
+    Good Ln Ld LocGoal B := h LocGoal
+
+end P8A

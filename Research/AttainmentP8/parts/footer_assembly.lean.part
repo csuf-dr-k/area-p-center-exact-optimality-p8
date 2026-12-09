@@ -1,0 +1,24 @@
+
+/-! ## Elaborated statements (fidelity review) -/
+#print PC.Q
+#print PC.sqd
+#print PC.Cover
+#print PC.rho
+#print PC.P8_NONATT
+#print P8R.inRect
+#print P8R.msBox
+#print P8R.dsym
+#print P8R.LocHyp
+#print P8X.Good
+#print P8X.anchor
+#print P8A.LocGoal
+#print P8A.rootOK
+#check @P8A.anchor_relabel
+#check @P8A.loc_of_root
+#check @P8A.acc_good
+#check @P8A.root_good
+#check @P8A.loc_of_frontier
+#check @P8A.nonatt_of_frontier
+#check @P8A.acc0_good
+#check @P8A.acc1_good
+#check @P8A.frontier_length

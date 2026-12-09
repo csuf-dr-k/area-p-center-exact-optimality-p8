@@ -1,0 +1,3 @@
+localization mode: 2 labeled acceptance boxes (half-width 0.0025), second-order leaf nfr
+check: |sum mu J| = 5.55e-17, eig(H*) min 0.0522
+L=0.26030 frontier 600 boxes after 799 pre-nodes (lag=True, split=look)

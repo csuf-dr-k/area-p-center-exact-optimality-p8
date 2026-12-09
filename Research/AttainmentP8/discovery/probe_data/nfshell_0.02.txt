@@ -1,0 +1,10 @@
+check: |sum mu J| = 5.55e-17, eig(H*) min 0.0522
+{'nodes': 25000, 'A': 1, 'K': 764, 'L': 11726} resolved 0.00790 open 19 t 272
+{'nodes': 30000, 'A': 1, 'K': 882, 'L': 14109} resolved 0.00845 open 17 t 326
+{'nodes': 35000, 'A': 1, 'K': 987, 'L': 16503} resolved 0.00899 open 19 t 380
+{'nodes': 45000, 'A': 1, 'K': 1217, 'L': 21276} resolved 0.01075 open 13 t 488
+{'nodes': 60000, 'A': 1, 'K': 1903, 'L': 28087} resolved 0.01325 open 19 t 650
+{'nodes': 65000, 'A': 1, 'K': 2140, 'L': 30351} resolved 0.01371 open 17 t 704
+{'nodes': 70000, 'A': 1, 'K': 2312, 'L': 32682} resolved 0.01486 open 11 t 758
+{'nodes': 75000, 'A': 1, 'K': 2591, 'L': 34902} resolved 0.01550 open 13 t 810
+{'nodes': 95000, 'A': 1, 'K': 3450, 'L': 44040} resolved 0.01706 open 19 t 1031

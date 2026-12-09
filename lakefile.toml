@@ -1,0 +1,20 @@
+name = "ExactOptimalityP8"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["P8Cert"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+[[lean_lib]]
+name = "P8Cert"
+srcDir = "Research/AttainmentP8/cert"
+globs = ["P8Cert.+"]

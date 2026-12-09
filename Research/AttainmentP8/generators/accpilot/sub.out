@@ -1,0 +1,5 @@
+sub: 2 root boxes; split look16 lookk 16 wfrac 0.1 rig 1 anch 1 verify 0
+SUBTREE 1/2 i=0 nodes 2015 capped 0 open 0 maxd 43 sec 13.8
+SUBTREE 2/2 i=1 nodes 6625 capped 0 open 0 maxd 51 sec 40.1
+TOTAL nodes 8640 (+0 pre = 8640) W 265 E 166 G 3412 Q 472 N 4 A 2 capped_subtrees 0 open 0 maxdepth 51 subtrees 2 wall 40s
+RIGOR lag_float_pass 14791 lag_rig_pass 14791 radial_screen_pass 1484 radial_rig_calls 1484 radial_rig_pass 1377 (H 1377 diag 0 iso 0) verify_checked 0 violations 0 near 0

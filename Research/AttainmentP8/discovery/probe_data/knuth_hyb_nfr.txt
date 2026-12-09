@@ -1,0 +1,10 @@
+ARGS {'L': 0.2603001058865249, 'mode': 'hyb', 'nf': 'nfr', 'ha': 0.0025, 'a': 0.02, 'split': 'look', 'bias': 0.5}
+paths 120  depth: min 4 median 9 max 23   leaf types {'E': 38, 'W': 72, 'G': 10}
+Knuth estimate of tree size: mean 2.177e+05 +- 1.4e+05 (s.e.)  median path estimate 1.023e+03  max 1.678e+07
+deepest paths (depth, leaf, sup-dist of final box centre to nearest MS acceptance centre): [(23, 'G', 0.4069), (21, 'W', 0.2773), (20, 'G', 0.0982), (18, 'W', 0.3637), (18, 'G', 0.3373), (18, 'G', 0.3776), (17, 'W', 0.2835), (16, 'W', 0.4045), (16, 'W', 0.3892), (16, 'W', 0.35)]
+wall 47s
+ARGS {'L': 0.2603001058865249, 'mode': 'hyb', 'nf': 'nfr', 'ha': 0.0025, 'a': 0.02, 'split': 'look', 'bias': 0.75}
+paths 120  depth: min 4 median 11 max 45   leaf types {'W': 70, 'E': 32, 'G': 18}
+Knuth estimate of tree size: mean 5.359e+05 +- 3.9e+05 (s.e.)  median path estimate 1.576e+03  max 4.639e+07
+deepest paths (depth, leaf, sup-dist of final box centre to nearest MS acceptance centre): [(45, 'G', 0.0155), (28, 'G', 0.068), (28, 'W', 0.0844), (28, 'G', 0.077), (27, 'W', 0.0695), (26, 'E', 0.0864), (24, 'W', 0.0648), (23, 'W', 0.0644), (23, 'G', 0.1563), (23, 'W', 0.0695)]
+wall 53s

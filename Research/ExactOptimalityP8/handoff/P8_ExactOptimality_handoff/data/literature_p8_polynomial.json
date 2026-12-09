@@ -1,0 +1,45 @@
+{
+  "coefficients_ascending": [
+    16,
+    -448,
+    5312,
+    -42400,
+    275368,
+    -1149520,
+    1983264,
+    1454904,
+    -9608359,
+    40979416,
+    -156419796,
+    -85939696,
+    1520647364,
+    -1614074304,
+    -2118065856,
+    4165942016,
+    -20361006976,
+    48683897856,
+    60092338176,
+    -266335027200,
+    25000870912,
+    495949447168,
+    -104762015744,
+    -583206961152,
+    -187925004288,
+    974294876160,
+    -69986156544,
+    -684913065984,
+    309841625088
+  ],
+  "interpretation": "Exact root count only. No implication of geometric feasibility or optimality.",
+  "interval": [
+    "6507502647/25000000000",
+    "2603001059/10000000000"
+  ],
+  "root_count": 1,
+  "source": "Melissen and Schuur (1996), Electronic Journal of Combinatorics 3, R32, Section 3.2",
+  "status": "UNIQUE_REAL_ROOT_IN_INTERVAL",
+  "sturm_variations": [
+    15,
+    14
+  ]
+}

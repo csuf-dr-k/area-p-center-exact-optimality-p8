@@ -1,0 +1,20 @@
+
+/-! ## Elaborated statements (fidelity review) -/
+#print PC.Q
+#print PC.sqd
+#print PC.Cover
+#print PC.Feas
+#print PC.rho
+#print PC.P8_ATT
+#print PC.P8_NONATT
+#print P8F.msC
+#print P8F.MSFam
+#print P8F.msRadii
+#print P8F.R_MS
+#check @P8F.main
+#check @P8F.headline
+#check @P8F.ms_finite
+#check @P8F.ms_cover
+#print P8F.P28
+#check @P8F.P28_root
+#check @P8F.fidelity

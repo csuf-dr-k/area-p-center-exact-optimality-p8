@@ -1,0 +1,18 @@
+
+/-! ## Elaborated statements (fidelity review) -/
+#print PC.Q
+#print PC.sqd
+#print PC.Cover
+#print PC.rho
+#print PC.P8_NONATT
+#print P8R.inRect
+#print P8R.msCenter
+#print P8R.msBox
+#print P8R.dsym
+#print P8R.LocHyp
+#check @P8R.ms_robust
+#check @P8R.robust_finite
+#check @P8R.nonatt_of_boxed_opt
+#check @P8R.nonatt_of_loc
+#check @P8R.cover_transfer
+#check @P8R.witness_in_boxes

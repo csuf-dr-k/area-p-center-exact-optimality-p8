@@ -1,0 +1,11 @@
+Generated 2026-11-28. These scripts perform external checks, not Lean verification.
+
+Polynomial degree: 28
+Lower endpoint: 130150052943/500000000000 P(lower) sign: 1
+Upper endpoint: 260300105887/1000000000000 P(upper) sign: -1
+Exact rational derivative enclosure: -33 < P'(x) < -32 on bracket
+Hence exactly one polynomial root in the rational bracket.
+Root by exact-sign bisection (approx.): 0.260300105886524943670508646551630603224504563252906033654632
+PASS: exact rational sign change and root uniqueness in bracket; NOT a Lean proof, nor geometric optimality.
+
+SELFTEST PASS: abstract K9 requires 9 colors. NO p=8 geometric claim.
