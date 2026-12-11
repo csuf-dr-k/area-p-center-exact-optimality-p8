@@ -175,9 +175,7 @@ The final exact optimality file required approximately
 was available.
 
 Actual requirements depend on hardware and build parallelism.
-The standalone configuration preserves the original dependency
-versions but has not yet been independently build-tested
-following repository extraction.
+The standalone configuration preserves the original dependency versions and passed the reported clean-room build of the baseline commit.
 
 
 ### Independent theorem and axiom inspection
@@ -330,11 +328,9 @@ records, third-party publications, historical ZIP archives,
 compiled executables and build caches are excluded from this
 publication snapshot.
 
-## Author
+## Research provenance contact
 
-Pawel Kalczynski
-
-California State University, Fullerton
+Pawel Kalczynski, California State University-Fullerton
 
 ## Publication scope and independent reproducibility
 
@@ -365,8 +361,7 @@ for formal verification.
 The original successful compilation and axiom-audit records
 are supplied under the verification directories.
 
-Independent human mathematical review and compilation from
-a fresh clone of this curated repository remain pending.
+The baseline repository passed the reported clean-room compilation from a downloaded GitHub archive. Independent human mathematical review remains separate.
 
 ## Literature
 
@@ -388,3 +383,18 @@ Where available, the original unfiltered source manifests
 are retained under provenance/ for historical comparison.
 They may list intentionally omitted development materials.
 The active source manifests cover the retained source files.
+
+## Publication authors, citation and licensing
+
+Pawel Kalczynski and Zvi Drezner — College of Business and Economics,
+California State University-Fullerton, Fullerton, CA 92834, USA;
+Jack Brimberg — Dept. of Mathematics & Computer Science,
+Royal Military College of Canada, Kingston, ON, Canada.
+
+Please use [CITATION.cff](CITATION.cff) to cite this repository.
+Original software and formal proof sources are licensed under
+[Apache-2.0](LICENSE); original mathematical documentation under
+[CC BY 4.0](LICENSE-DOCS), subject to the scope and third-party exclusions
+in [NOTICE](NOTICE).
+
+The reported clean-room verification of the baseline commit passed; see [PROVENANCE.md](PROVENANCE.md). This is proof reverification, not a claim of complete historical certificate regeneration or independent referee review.
